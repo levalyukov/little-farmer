@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3 uid="uid://dsgv1td3jm6qf"]
+
+[ext_resource type="Texture2D" uid="uid://bijmaxny84h7s" path="res://assets/resources/buildings/scarecrow/spring.png" id="1_n2h61"]
+[ext_resource type="Script" path="res://assets/scripts/buildings/scarecrow.gd" id="1_ojpsr"]
+[ext_resource type="Shader" path="res://assets/shaders/highlight.gdshader" id="2_gogud"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s25rh"]
+shader = ExtResource("2_gogud")
+shader_parameter/highligth = false
+shader_parameter/destroy = false
+shader_parameter/success = false
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xgqhr"]
+size = Vector2(16, 16)
+
+[node name="scarecrow" type="Node2D"]
+script = ExtResource("1_ojpsr")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_s25rh")
+position = Vector2(0, -8)
+texture = ExtResource("1_n2h61")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_xgqhr")
