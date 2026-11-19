@@ -1,10 +1,10 @@
-[gd_scene load_steps=204 format=3 uid="uid://dy60ld0yv4wgf"]
+[gd_scene load_steps=216 format=3 uid="uid://dy60ld0yv4wgf"]
 
 [ext_resource type="Script" path="res://assets/scripts/levels/menu.gd" id="1_ofqdk"]
 [ext_resource type="Script" path="res://assets/scripts/ui/menu/menu.gd" id="1_x8tav"]
 [ext_resource type="Theme" uid="uid://btsx1m2p0i620" path="res://assets/resources/theme.tres" id="2_pbanc"]
 [ext_resource type="Texture2D" uid="uid://xawi3wfa2nr" path="res://assets/resources/ui/menu_background.png" id="3_e74r2"]
-[ext_resource type="Script" path="res://assets/scripts/ui/menu/menu_windows.gd" id="3_ryt3p"]
+[ext_resource type="Script" path="res://assets/scripts/ui/menu/windows.gd" id="3_ryt3p"]
 [ext_resource type="Texture2D" uid="uid://do3btrrrteyou" path="res://assets/resources/world/landscape/summer/ground.png" id="5_tbk12"]
 [ext_resource type="Texture2D" uid="uid://eohf0cxupt5g" path="res://assets/resources/world/landscape/summer/roads.png" id="6_63wd7"]
 [ext_resource type="Texture2D" uid="uid://bgam1jdbmck3c" path="res://assets/resources/ui/logo.png" id="6_tn0f5"]
@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://camjsop2qdgcs" path="res://assets/resources/buildings/mailbox/summer.png" id="8_x6pit"]
 [ext_resource type="Texture2D" uid="uid://srm6ebuns20i" path="res://assets/resources/buildings/storage/summer.png" id="9_2873p"]
 [ext_resource type="Texture2D" uid="uid://dchyi8f2y3eqq" path="res://assets/resources/world/landscape/summer/waterings.png" id="9_j62c2"]
-[ext_resource type="Script" path="res://assets/scripts/levels/menu/builds.gd" id="10_2ph12"]
+[ext_resource type="Script" path="res://assets/scripts/levels/menu/_builds.gd" id="10_2ph12"]
 [ext_resource type="Texture2D" uid="uid://ckphmjr1ni5jb" path="res://assets/resources/buildings/mailbox/shadow.png" id="10_ltbdg"]
 [ext_resource type="Texture2D" uid="uid://ufucropg27lq" path="res://assets/resources/buildings/house/shadow.png" id="11_r0ls1"]
 [ext_resource type="Texture2D" uid="uid://bh3jw4t4yxw7v" path="res://assets/resources/buildings/storage/shadow.png" id="12_idakg"]
@@ -61,7 +61,7 @@
 [ext_resource type="Texture2D" uid="uid://dkwd1ckq37087" path="res://assets/resources/world/bush/winter/shadow_0.png" id="46_4c228"]
 [ext_resource type="Texture2D" uid="uid://co8012pbkatw7" path="res://assets/resources/world/bush/summer/shadow_5.png" id="46_6dd8i"]
 [ext_resource type="Texture2D" uid="uid://bimer1lypw5c3" path="res://assets/resources/world/stumps/stump_0.png" id="47_pu0w3"]
-[ext_resource type="Texture2D" uid="uid://cyv1y4ww5bgvj" path="res://assets/resources/world/bush/spring/shadow_1.png" id="48_084tq"]
+[ext_resource type="Texture2D" uid="uid://cyv1y4ww5bgvj" path="res://assets/resources/world/bush/autumn/shadow_1.png" id="48_084tq"]
 [ext_resource type="Script" path="res://assets/scripts/levels/menu/_menu_nature.gd" id="48_ka6hk"]
 [ext_resource type="Texture2D" uid="uid://dm2m255a50rwk" path="res://assets/resources/world/stumps/stump_1.png" id="48_l0mwr"]
 [ext_resource type="Texture2D" uid="uid://bdtieyp4xnal6" path="res://assets/resources/world/bush/winter/shadow_1.png" id="49_4kuq7"]
@@ -134,6 +134,10 @@
 [ext_resource type="Texture2D" uid="uid://b5s13hoctpc7h" path="res://assets/resources/world/bush/summer/sprite_4.png" id="79_6sord"]
 [ext_resource type="Texture2D" uid="uid://blg8hj2mlwyqb" path="res://assets/resources/world/bush/summer/sprite_5.png" id="80_64gjk"]
 [ext_resource type="Texture2D" uid="uid://dwsquq5pbocx1" path="res://assets/resources/buildings/radio/shadow.png" id="80_urg25"]
+[ext_resource type="Texture2D" uid="uid://d1cxsa0knsooc" path="res://assets/resources/world/boulders/big_stone_shadow_1.png" id="83_c23od"]
+[ext_resource type="Texture2D" uid="uid://carosn58d7fvf" path="res://assets/resources/world/boulders/big_stone_shadow_2.png" id="84_4ve6d"]
+[ext_resource type="Texture2D" uid="uid://jmsrprafdqf" path="res://assets/resources/world/boulders/big_stone_shadow_4.png" id="85_yxl83"]
+[ext_resource type="Texture2D" uid="uid://b4corhavgggfl" path="res://assets/resources/buildings/scarecrow/shadow.png" id="86_k6j6k"]
 [ext_resource type="Texture2D" uid="uid://b5pk4vedj7v2a" path="res://assets/resources/world/weeds/spring/weed_1.png" id="87_agkef"]
 [ext_resource type="Texture2D" uid="uid://dul8pysytgnjh" path="res://assets/resources/world/weeds/summer/weed_1.png" id="88_u3cbx"]
 [ext_resource type="Texture2D" uid="uid://cxhetgmfd0sy7" path="res://assets/resources/world/weeds/winter/weed_1.png" id="89_i378w"]
@@ -179,21 +183,29 @@
 [ext_resource type="Texture2D" uid="uid://b2lakpvu236g3" path="res://assets/resources/world/mushrooms/summer/mushroom_0.png" id="156_knq5i"]
 [ext_resource type="Texture2D" uid="uid://c4m7l3rccv6qn" path="res://assets/resources/world/mushrooms/spring/mushroom_0.png" id="157_u7xt8"]
 [ext_resource type="Texture2D" uid="uid://ds0h31ysotc8s" path="res://assets/resources/world/mushrooms/autumn/mushroom_0.png" id="158_2om2c"]
-[ext_resource type="Texture2D" uid="uid://b3pdqlrjkyjkv" path="res://assets/resources/world/mushrooms/winter/sprite_0.png" id="159_optrr"]
+[ext_resource type="Texture2D" uid="uid://b3pdqlrjkyjkv" path="res://assets/resources/world/mushrooms/winter/mushroom_0.png" id="159_optrr"]
 [ext_resource type="Texture2D" uid="uid://betfis4y56x41" path="res://assets/resources/world/mushrooms/spring/mushroom_1.png" id="160_d8858"]
 [ext_resource type="Texture2D" uid="uid://dfxfer3wici8c" path="res://assets/resources/world/mushrooms/summer/mushroom_1.png" id="161_qbuwk"]
 [ext_resource type="Texture2D" uid="uid://2tlf05t3qepp" path="res://assets/resources/world/mushrooms/autumn/mushroom_1.png" id="162_koqd8"]
-[ext_resource type="Texture2D" uid="uid://bcq1ld8jo7ows" path="res://assets/resources/world/mushrooms/winter/sprite_1.png" id="163_jul40"]
+[ext_resource type="Texture2D" uid="uid://bcq1ld8jo7ows" path="res://assets/resources/world/mushrooms/winter/mushroom_1.png" id="163_jul40"]
 [ext_resource type="Texture2D" uid="uid://cdgukpc3w5luk" path="res://assets/resources/world/mushrooms/spring/mushroom_2.png" id="164_fcxxn"]
 [ext_resource type="Texture2D" uid="uid://b3sbmjnc6fj5c" path="res://assets/resources/world/mushrooms/summer/mushroom_2.png" id="165_rbw87"]
 [ext_resource type="Texture2D" uid="uid://cv7w2iiuv6ok4" path="res://assets/resources/world/mushrooms/autumn/mushroom_2.png" id="166_ucluo"]
-[ext_resource type="Texture2D" uid="uid://2i80kp5v05w0" path="res://assets/resources/world/mushrooms/winter/sprite_2.png" id="167_y4d48"]
+[ext_resource type="Texture2D" uid="uid://2i80kp5v05w0" path="res://assets/resources/world/mushrooms/winter/mushroom_2.png" id="167_y4d48"]
 [ext_resource type="Texture2D" uid="uid://2dvds03rvmtg" path="res://assets/resources/world/mushrooms/spring/mushroom_3.png" id="168_q1bhs"]
 [ext_resource type="Texture2D" uid="uid://k41g3c21ds2q" path="res://assets/resources/world/mushrooms/summer/mushroom_3.png" id="169_n5l32"]
 [ext_resource type="Texture2D" uid="uid://f0r5p4k114dh" path="res://assets/resources/world/mushrooms/autumn/mushroom_3.png" id="170_akafb"]
-[ext_resource type="Texture2D" uid="uid://fcbpr2qa6ld4" path="res://assets/resources/world/mushrooms/winter/sprite_3.png" id="171_62yhr"]
+[ext_resource type="Texture2D" uid="uid://fcbpr2qa6ld4" path="res://assets/resources/world/mushrooms/winter/mushroom_3.png" id="171_62yhr"]
 [ext_resource type="Texture2D" uid="uid://dpbxogm3j7dpk" path="res://assets/resources/farming/crops.png" id="188_a6lxe"]
 [ext_resource type="Script" path="res://assets/scripts/levels/menu/_menu_plant.gd" id="189_lfffo"]
+[ext_resource type="Texture2D" uid="uid://cmka45hoir6ng" path="res://assets/resources/world/boulders/big_stone_1.png" id="195_ksabu"]
+[ext_resource type="Texture2D" uid="uid://bbeis58qteh6y" path="res://assets/resources/world/boulders/big_stone_2.png" id="196_kr2lo"]
+[ext_resource type="Texture2D" uid="uid://6evgvs60y4k3" path="res://assets/resources/world/boulders/big_stone_3.png" id="197_vimjy"]
+[ext_resource type="Texture2D" uid="uid://cdm7jswo2n0xo" path="res://assets/resources/world/boulders/big_stone_4.png" id="198_ahafm"]
+[ext_resource type="Texture2D" uid="uid://bijmaxny84h7s" path="res://assets/resources/buildings/scarecrow/spring.png" id="205_yrxtm"]
+[ext_resource type="Texture2D" uid="uid://din2hhgaremnk" path="res://assets/resources/buildings/scarecrow/summer.png" id="206_ngwhh"]
+[ext_resource type="Texture2D" uid="uid://bh4uulw5uw3h5" path="res://assets/resources/buildings/scarecrow/autumn.png" id="207_52si3"]
+[ext_resource type="Texture2D" uid="uid://bfk0bcb3l4awt" path="res://assets/resources/buildings/scarecrow/winter.png" id="208_wjhpt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xvf1v"]
 texture = ExtResource("5_tbk12")
@@ -209,10 +221,6 @@ texture = ExtResource("5_tbk12")
 1:2/0 = 0
 2:2/0 = 0
 3:2/0 = 0
-0:3/0 = 0
-1:3/0 = 0
-2:3/0 = 0
-3:3/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bvyvc"]
 texture = ExtResource("6_63wd7")
@@ -511,9 +519,9 @@ layer_0/tile_data = PackedInt32Array(1114139, 131072, 0, 1179675, 131072, 2, 124
 layer_1/name = "roads"
 layer_1/tile_data = PackedInt32Array(1572906, 655361, 0, 1572905, 655361, 0, 1572908, 720897, 0, 1572900, 524289, 0, 1638436, 524289, 1, 1572902, 655361, 0, 1572903, 655361, 0, 1638444, 720897, 2, 1703980, 720897, 2, 1769516, 720897, 2, 1835052, 720897, 3, 1835044, 524289, 3, 1835045, 589825, 3, 1572904, 589825, 0, 1572907, 589825, 0, 1572901, 589825, 0, 1507365, 1, 0, 1507371, 1, 0, 1441832, 1, 0, 1507368, 1, 1, 1703972, 524289, 1, 1769508, 524289, 1, 1835046, 589825, 3, 1835047, 589825, 3, 1835048, 589825, 3, 1835049, 589825, 3, 1835050, 589825, 3, 1835051, 589825, 3, 1769515, 589825, 2, 1703979, 589825, 2, 1638443, 589825, 2, 1638442, 589825, 2, 1638441, 589825, 2, 1638440, 589825, 2, 1638439, 589825, 2, 1638438, 589825, 2, 1638437, 589825, 2, 1703973, 589825, 2, 1769509, 589825, 2, 1769510, 589825, 2, 1769511, 589825, 2, 1769512, 589825, 2, 1769513, 589825, 2, 1769514, 589825, 2, 1703978, 589825, 2, 1703977, 589825, 2, 1703976, 589825, 2, 1703975, 589825, 2, 1703974, 589825, 2)
 layer_2/name = "farmlands"
-layer_2/tile_data = PackedInt32Array(1638437, 2, 0, 1703973, 2, 1, 1769509, 2, 2, 1638443, 2, 0, 1703979, 2, 1, 1769515, 2, 2, 1638439, 524290, 0, 1703975, 524290, 1, 1638440, 655362, 0, 1638441, 720898, 0, 1769512, 589826, 3, 1769513, 720898, 3, 1769511, 524290, 3, 1703977, 720898, 2, 1703976, 589826, 2)
+layer_2/tile_data = PackedInt32Array(1638437, 2, 0, 1703973, 2, 1, 1769509, 2, 2, 1638443, 2, 0, 1703979, 2, 1, 1769515, 2, 2, 1638439, 65538, 0, 1703975, 2, 1, 1638440, 131074, 3, 1638441, 196610, 0, 1769512, 131074, 3, 1769513, 196610, 2, 1769511, 65538, 2, 1703977, 2, 1)
 layer_3/name = "farm_waterings"
-layer_3/tile_data = PackedInt32Array(1638437, 3, 0, 1703973, 3, 1, 1769509, 3, 2, 1638443, 3, 0, 1703979, 3, 1, 1769515, 3, 2, 1638439, 524291, 0, 1703975, 524291, 1, 1769511, 524291, 3, 1769512, 589827, 3, 1703977, 720899, 2, 1769513, 720899, 3, 1638440, 655363, 0, 1638441, 720899, 0, 1703976, 589827, 2)
+layer_3/tile_data = PackedInt32Array(1638437, 3, 0, 1703973, 3, 1, 1769509, 3, 2, 1638443, 3, 0, 1703979, 3, 1, 1769515, 3, 2, 1769512, 131075, 3, 1638440, 131075, 3, 1638439, 65539, 0, 1769511, 65539, 2, 1703975, 3, 1, 1703977, 3, 1, 1638441, 196611, 0, 1769513, 196611, 2)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(640, 360)
@@ -522,6 +530,7 @@ zoom = Vector2(3.5, 3.5)
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
 
 [node name="BuildContainer" type="Node2D" parent="."]
+z_index = 1
 position = Vector2(0, -32)
 script = ExtResource("10_2ph12")
 
@@ -731,7 +740,6 @@ spring = ExtResource("45_hcrkc")
 summer = ExtResource("41_u0my4")
 autumn = ExtResource("41_u0my4")
 winter = ExtResource("46_4c228")
-type = null
 
 [node name="Shadow23" type="Sprite2D" parent="ShadowContainer"]
 position = Vector2(472, 448)
@@ -741,7 +749,6 @@ spring = ExtResource("48_084tq")
 summer = ExtResource("49_4kuq7")
 autumn = ExtResource("49_4kuq7")
 winter = ExtResource("49_4kuq7")
-type = null
 
 [node name="Shadow24" type="Sprite2D" parent="ShadowContainer"]
 position = Vector2(544, 432)
@@ -751,7 +758,6 @@ spring = ExtResource("51_6g8ee")
 summer = ExtResource("43_1f0r1")
 autumn = ExtResource("43_1f0r1")
 winter = ExtResource("52_x75xj")
-type = null
 
 [node name="Shadow25" type="Sprite2D" parent="ShadowContainer"]
 position = Vector2(688, 288)
@@ -761,7 +767,6 @@ spring = ExtResource("54_crgi4")
 summer = ExtResource("44_ixjti")
 autumn = ExtResource("44_ixjti")
 winter = ExtResource("55_1ybwl")
-type = null
 
 [node name="Shadow26" type="Sprite2D" parent="ShadowContainer"]
 position = Vector2(768, 368)
@@ -771,7 +776,6 @@ spring = ExtResource("57_3yab4")
 summer = ExtResource("45_sjnvg")
 autumn = ExtResource("45_sjnvg")
 winter = ExtResource("58_etft7")
-type = null
 
 [node name="Shadow27" type="Sprite2D" parent="ShadowContainer"]
 position = Vector2(816, 432)
@@ -781,7 +785,6 @@ spring = ExtResource("60_opoub")
 summer = ExtResource("46_6dd8i")
 autumn = ExtResource("46_6dd8i")
 winter = ExtResource("61_e3goq")
-type = null
 
 [node name="Mushroom_0" type="Sprite2D" parent="ShadowContainer"]
 position = Vector2(616, 312)
@@ -853,9 +856,29 @@ autumn = ExtResource("76_mnpbw")
 winter = ExtResource("77_ts2rp")
 type = 4
 
-[node name="Shadow" type="Sprite2D" parent="ShadowContainer"]
+[node name="RadioShadow" type="Sprite2D" parent="ShadowContainer"]
 position = Vector2(632, 344)
 texture = ExtResource("80_urg25")
+
+[node name="BoulderShadow_0" type="Sprite2D" parent="ShadowContainer"]
+position = Vector2(464, 304)
+texture = ExtResource("83_c23od")
+
+[node name="BoulderShadow_3" type="Sprite2D" parent="ShadowContainer"]
+position = Vector2(640, 288)
+texture = ExtResource("83_c23od")
+
+[node name="BoulderShadow_1" type="Sprite2D" parent="ShadowContainer"]
+position = Vector2(752, 336)
+texture = ExtResource("84_4ve6d")
+
+[node name="BoulderShadow_2" type="Sprite2D" parent="ShadowContainer"]
+position = Vector2(800, 304)
+texture = ExtResource("85_yxl83")
+
+[node name="Shadow28" type="Sprite2D" parent="ShadowContainer"]
+position = Vector2(648, 384)
+texture = ExtResource("86_k6j6k")
 
 [node name="NatureContainer" type="Node2D" parent="."]
 y_sort_enabled = true
@@ -868,7 +891,6 @@ spring = ExtResource("49_bp6vx")
 summer = ExtResource("15_mnhx2")
 autumn = ExtResource("50_rwowq")
 winter = ExtResource("51_7gy52")
-type = null
 
 [node name="Tree_1" type="Sprite2D" parent="NatureContainer"]
 position = Vector2(824, 376)
@@ -878,7 +900,6 @@ spring = ExtResource("53_xwv85")
 summer = ExtResource("20_6ycpw")
 autumn = ExtResource("54_tiftu")
 winter = ExtResource("55_i0ury")
-type = null
 
 [node name="Tree_2" type="Sprite2D" parent="NatureContainer"]
 position = Vector2(744, 424)
@@ -888,7 +909,6 @@ spring = ExtResource("57_xwcog")
 summer = ExtResource("21_aoks3")
 autumn = ExtResource("58_xn0s0")
 winter = ExtResource("59_d65ir")
-type = null
 
 [node name="Tree_3" type="Sprite2D" parent="NatureContainer"]
 position = Vector2(776, 328)
@@ -898,7 +918,6 @@ spring = ExtResource("49_bp6vx")
 summer = ExtResource("15_mnhx2")
 autumn = ExtResource("50_rwowq")
 winter = ExtResource("51_7gy52")
-type = null
 
 [node name="Tree_4" type="Sprite2D" parent="NatureContainer"]
 position = Vector2(792, 392)
@@ -908,7 +927,6 @@ spring = ExtResource("61_h8dbp")
 summer = ExtResource("22_b6oid")
 autumn = ExtResource("62_kxn41")
 winter = ExtResource("63_m6vs7")
-type = null
 
 [node name="Tree_5" type="Sprite2D" parent="NatureContainer"]
 position = Vector2(792, 264)
@@ -918,7 +936,6 @@ spring = ExtResource("65_agvlg")
 summer = ExtResource("23_4deks")
 autumn = ExtResource("66_bw87n")
 winter = ExtResource("67_kk8ch")
-type = null
 
 [node name="Tree_6" type="Sprite2D" parent="NatureContainer"]
 position = Vector2(600, 264)
@@ -928,7 +945,6 @@ spring = ExtResource("69_pfg4t")
 summer = ExtResource("24_vdydt")
 autumn = ExtResource("70_3ijo7")
 winter = ExtResource("71_rporq")
-type = null
 
 [node name="Tree_7" type="Sprite2D" parent="NatureContainer"]
 position = Vector2(600, 456)
@@ -938,7 +954,6 @@ spring = ExtResource("61_h8dbp")
 summer = ExtResource("22_b6oid")
 autumn = ExtResource("62_kxn41")
 winter = ExtResource("63_m6vs7")
-type = null
 
 [node name="Tree_8" type="Sprite2D" parent="NatureContainer"]
 position = Vector2(504, 440)
@@ -948,7 +963,6 @@ spring = ExtResource("49_bp6vx")
 summer = ExtResource("15_mnhx2")
 autumn = ExtResource("50_rwowq")
 winter = ExtResource("51_7gy52")
-type = null
 
 [node name="Tree_9" type="Sprite2D" parent="NatureContainer"]
 position = Vector2(504, 296)
@@ -958,7 +972,6 @@ spring = ExtResource("57_xwcog")
 summer = ExtResource("21_aoks3")
 autumn = ExtResource("58_xn0s0")
 winter = ExtResource("59_d65ir")
-type = null
 
 [node name="Tree_12" type="Sprite2D" parent="NatureContainer"]
 position = Vector2(456, 360)
@@ -968,7 +981,6 @@ spring = ExtResource("57_xwcog")
 summer = ExtResource("21_aoks3")
 autumn = ExtResource("58_xn0s0")
 winter = ExtResource("59_d65ir")
-type = null
 
 [node name="Tree_10" type="Sprite2D" parent="NatureContainer"]
 position = Vector2(728, 296)
@@ -978,7 +990,6 @@ spring = ExtResource("49_bp6vx")
 summer = ExtResource("15_mnhx2")
 autumn = ExtResource("50_rwowq")
 winter = ExtResource("51_7gy52")
-type = null
 
 [node name="Tree_11" type="Sprite2D" parent="NatureContainer"]
 position = Vector2(808, 456)
@@ -988,7 +999,6 @@ spring = ExtResource("49_bp6vx")
 summer = ExtResource("15_mnhx2")
 autumn = ExtResource("50_rwowq")
 winter = ExtResource("51_7gy52")
-type = null
 
 [node name="Stone1" type="Sprite2D" parent="NatureContainer"]
 position = Vector2(680, 440)
@@ -1358,14 +1368,6 @@ region_rect = Rect2(80, 0, 16, 32)
 script = ExtResource("189_lfffo")
 region_offset = Array[Vector2i]([Vector2i(5, 0), Vector2i(13, 0), Vector2i(18, 0), Vector2i(-2147483648, -2147483648)])
 
-[node name="Plant_1" type="Sprite2D" parent="NatureContainer"]
-position = Vector2(600, 384)
-texture = ExtResource("188_a6lxe")
-region_enabled = true
-region_rect = Rect2(80, 0, 16, 32)
-script = ExtResource("189_lfffo")
-region_offset = Array[Vector2i]([Vector2i(5, 0), Vector2i(13, 0), Vector2i(18, 0), Vector2i(-2147483648, -2147483648)])
-
 [node name="Plant_2" type="Sprite2D" parent="NatureContainer"]
 position = Vector2(600, 400)
 texture = ExtResource("188_a6lxe")
@@ -1407,12 +1409,20 @@ script = ExtResource("189_lfffo")
 region_offset = Array[Vector2i]([Vector2i(4, 3), Vector2i(12, 3), Vector2i(18, 3), Vector2i(-2147483648, -2147483648)])
 
 [node name="Plant_7" type="Sprite2D" parent="NatureContainer"]
-position = Vector2(648, 384)
+position = Vector2(600, 384)
 texture = ExtResource("188_a6lxe")
 region_enabled = true
 region_rect = Rect2(80, 160, 16, 32)
 script = ExtResource("189_lfffo")
-region_offset = Array[Vector2i]([Vector2i(5, 5), Vector2i(13, 5), Vector2i(20, 5), Vector2i(-2147483648, -2147483648)])
+region_offset = Array[Vector2i]([Vector2i(5, 5), Vector2i(12, 5), Vector2i(20, 5), Vector2i(-2147483648, -2147483648)])
+
+[node name="Plant_13" type="Sprite2D" parent="NatureContainer"]
+position = Vector2(696, 384)
+texture = ExtResource("188_a6lxe")
+region_enabled = true
+region_rect = Rect2(80, 160, 16, 32)
+script = ExtResource("189_lfffo")
+region_offset = Array[Vector2i]([Vector2i(5, 5), Vector2i(12, 5), Vector2i(20, 5), Vector2i(-2147483648, -2147483648)])
 
 [node name="Plant_8" type="Sprite2D" parent="NatureContainer"]
 position = Vector2(648, 400)
@@ -1454,14 +1464,6 @@ region_rect = Rect2(96, 32, 16, 32)
 script = ExtResource("189_lfffo")
 region_offset = Array[Vector2i]([Vector2i(6, 1), Vector2i(13, 1), Vector2i(19, 1), Vector2i(-2147483648, -2147483648)])
 
-[node name="Plant_13" type="Sprite2D" parent="NatureContainer"]
-position = Vector2(696, 384)
-texture = ExtResource("188_a6lxe")
-region_enabled = true
-region_rect = Rect2(64, 64, 16, 32)
-script = ExtResource("189_lfffo")
-region_offset = Array[Vector2i]([Vector2i(4, 2), Vector2i(11, 2), Vector2i(20, 2), Vector2i(-2147483648, -2147483648)])
-
 [node name="Plant_14" type="Sprite2D" parent="NatureContainer"]
 position = Vector2(696, 400)
 texture = ExtResource("188_a6lxe")
@@ -1470,4 +1472,55 @@ region_rect = Rect2(64, 64, 16, 32)
 script = ExtResource("189_lfffo")
 region_offset = Array[Vector2i]([Vector2i(4, 2), Vector2i(11, 2), Vector2i(20, 2), Vector2i(-2147483648, -2147483648)])
 
+[node name="Boulder_0" type="Sprite2D" parent="NatureContainer"]
+position = Vector2(640, 288)
+texture = ExtResource("195_ksabu")
+script = ExtResource("48_ka6hk")
+spring = ExtResource("195_ksabu")
+summer = ExtResource("195_ksabu")
+autumn = ExtResource("195_ksabu")
+winter = ExtResource("195_ksabu")
+type = 5
+
+[node name="Boulder_1" type="Sprite2D" parent="NatureContainer"]
+position = Vector2(752, 336)
+texture = ExtResource("196_kr2lo")
+script = ExtResource("48_ka6hk")
+spring = ExtResource("196_kr2lo")
+summer = ExtResource("196_kr2lo")
+autumn = ExtResource("196_kr2lo")
+winter = ExtResource("196_kr2lo")
+type = 5
+
+[node name="Boulder_2" type="Sprite2D" parent="NatureContainer"]
+position = Vector2(464, 304)
+texture = ExtResource("197_vimjy")
+script = ExtResource("48_ka6hk")
+spring = ExtResource("197_vimjy")
+summer = ExtResource("197_vimjy")
+autumn = ExtResource("197_vimjy")
+winter = ExtResource("197_vimjy")
+type = 5
+
+[node name="Boulder_3" type="Sprite2D" parent="NatureContainer"]
+position = Vector2(800, 304)
+texture = ExtResource("198_ahafm")
+script = ExtResource("48_ka6hk")
+spring = ExtResource("198_ahafm")
+summer = ExtResource("198_ahafm")
+autumn = ExtResource("198_ahafm")
+winter = ExtResource("198_ahafm")
+type = 5
+
+[node name="Obj0" type="Sprite2D" parent="NatureContainer"]
+position = Vector2(648, 384)
+texture = ExtResource("205_yrxtm")
+script = ExtResource("48_ka6hk")
+spring = ExtResource("205_yrxtm")
+summer = ExtResource("206_ngwhh")
+autumn = ExtResource("207_52si3")
+winter = ExtResource("208_wjhpt")
+type = 4
+
 [node name="Clouds" type="CanvasGroup" parent="."]
+z_index = 2
