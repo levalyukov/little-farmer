@@ -5,7 +5,7 @@ class_name NatureManager extends Node2D
 @onready var tilemap: TileMap = get_tree().current_scene.tilemap
 @onready var shadow: ShadowManager = get_tree().current_scene.shadow
 
-enum NatureType { TREE, BUSH, WEED, LONG_WEED, STONE, BOULDERS, STUMP, TRASH }
+enum NatureType { TREE, BUSH, WEED, LONG_WEED, STONE, BOULDERS, STUMP, FLOWERS, TRASH }
 const SHADER_DISABLE: Array[NatureType] = [NatureType.STONE, NatureType.BOULDERS, NatureType.STUMP]
 const TEXTURES: Dictionary = {
 	NatureType.TREE:
@@ -49,7 +49,15 @@ const TEXTURES: Dictionary = {
 	},
 	NatureType.BUSH:
 	{
-		WorldCycle.Season.SPRING: [],
+		WorldCycle.Season.SPRING:
+		[
+			preload("res://assets/resources/world/bush/spring/sprite_0.png"),
+			preload("res://assets/resources/world/bush/spring/sprite_1.png"),
+			preload("res://assets/resources/world/bush/spring/sprite_2.png"),
+			preload("res://assets/resources/world/bush/spring/sprite_3.png"),
+			preload("res://assets/resources/world/bush/spring/sprite_4.png"),
+			preload("res://assets/resources/world/bush/spring/sprite_5.png")
+		],
 		WorldCycle.Season.SUMMER:
 		[
 			preload("res://assets/resources/world/bush/summer/sprite_0.png"),
@@ -59,8 +67,24 @@ const TEXTURES: Dictionary = {
 			preload("res://assets/resources/world/bush/summer/sprite_4.png"),
 			preload("res://assets/resources/world/bush/summer/sprite_5.png")
 		],
-		WorldCycle.Season.AUTUMN: [],
-		WorldCycle.Season.WINTER: []
+		WorldCycle.Season.AUTUMN:
+		[
+			preload("res://assets/resources/world/bush/autumn/sprite_0.png"),
+			preload("res://assets/resources/world/bush/autumn/sprite_1.png"),
+			preload("res://assets/resources/world/bush/autumn/sprite_2.png"),
+			preload("res://assets/resources/world/bush/autumn/sprite_3.png"),
+			preload("res://assets/resources/world/bush/autumn/sprite_4.png"),
+			preload("res://assets/resources/world/bush/autumn/sprite_5.png")
+		],
+		WorldCycle.Season.WINTER:
+		[
+			preload("res://assets/resources/world/bush/winter/sprite_0.png"),
+			preload("res://assets/resources/world/bush/winter/sprite_1.png"),
+			preload("res://assets/resources/world/bush/winter/sprite_2.png"),
+			preload("res://assets/resources/world/bush/winter/sprite_3.png"),
+			preload("res://assets/resources/world/bush/winter/sprite_4.png"),
+			preload("res://assets/resources/world/bush/winter/sprite_5.png")
+		]
 	},
 	NatureType.WEED:
 	{
@@ -111,7 +135,17 @@ const TEXTURES: Dictionary = {
 	},
 	NatureType.LONG_WEED:
 	{
-		WorldCycle.Season.SPRING: [],
+		WorldCycle.Season.SPRING:
+		[
+			preload("res://assets/resources/world/long_weed/summer/sprite_0.png"),
+			preload("res://assets/resources/world/long_weed/summer/sprite_1.png"),
+			preload("res://assets/resources/world/long_weed/summer/sprite_2.png"),
+			preload("res://assets/resources/world/long_weed/summer/sprite_3.png"),
+			preload("res://assets/resources/world/long_weed/summer/sprite_4.png"),
+			preload("res://assets/resources/world/long_weed/summer/sprite_5.png"),
+			preload("res://assets/resources/world/long_weed/summer/sprite_6.png"),
+			preload("res://assets/resources/world/long_weed/summer/sprite_7.png"),
+		],
 		WorldCycle.Season.SUMMER:
 		[
 			preload("res://assets/resources/world/long_weed/summer/sprite_0.png"),
@@ -123,8 +157,28 @@ const TEXTURES: Dictionary = {
 			preload("res://assets/resources/world/long_weed/summer/sprite_6.png"),
 			preload("res://assets/resources/world/long_weed/summer/sprite_7.png"),
 		],
-		WorldCycle.Season.AUTUMN: [],
-		WorldCycle.Season.WINTER: [],
+		WorldCycle.Season.AUTUMN:
+		[
+			preload("res://assets/resources/world/long_weed/summer/sprite_0.png"),
+			preload("res://assets/resources/world/long_weed/summer/sprite_1.png"),
+			preload("res://assets/resources/world/long_weed/summer/sprite_2.png"),
+			preload("res://assets/resources/world/long_weed/summer/sprite_3.png"),
+			preload("res://assets/resources/world/long_weed/summer/sprite_4.png"),
+			preload("res://assets/resources/world/long_weed/summer/sprite_5.png"),
+			preload("res://assets/resources/world/long_weed/summer/sprite_6.png"),
+			preload("res://assets/resources/world/long_weed/summer/sprite_7.png"),
+		],
+		WorldCycle.Season.WINTER:
+		[
+			preload("res://assets/resources/world/long_weed/summer/sprite_0.png"),
+			preload("res://assets/resources/world/long_weed/summer/sprite_1.png"),
+			preload("res://assets/resources/world/long_weed/summer/sprite_2.png"),
+			preload("res://assets/resources/world/long_weed/summer/sprite_3.png"),
+			preload("res://assets/resources/world/long_weed/summer/sprite_4.png"),
+			preload("res://assets/resources/world/long_weed/summer/sprite_5.png"),
+			preload("res://assets/resources/world/long_weed/summer/sprite_6.png"),
+			preload("res://assets/resources/world/long_weed/summer/sprite_7.png"),
+		],
 	},
 	NatureType.STONE:
 	[
@@ -152,7 +206,38 @@ const TEXTURES: Dictionary = {
 		preload("res://assets/resources/world/stumps/stump_3.png"),
 		preload("res://assets/resources/world/stumps/stump_4.png"),
 		preload("res://assets/resources/world/stumps/stump_5.png")
-	]
+	],
+	NatureType.FLOWERS:
+	{
+		WorldCycle.Season.SPRING:
+		[
+			preload("res://assets/resources/world/flowers/spring/flower_0.png"),
+			preload("res://assets/resources/world/flowers/spring/flower_1.png"),
+			preload("res://assets/resources/world/flowers/spring/flower_2.png"),
+			preload("res://assets/resources/world/flowers/spring/flower_3.png")
+		],
+		WorldCycle.Season.SUMMER:
+		[
+			preload("res://assets/resources/world/flowers/summer/flower_0.png"),
+			preload("res://assets/resources/world/flowers/summer/flower_1.png"),
+			preload("res://assets/resources/world/flowers/summer/flower_2.png"),
+			preload("res://assets/resources/world/flowers/summer/flower_3.png")
+		],
+		WorldCycle.Season.AUTUMN:
+		[
+			preload("res://assets/resources/world/flowers/autumn/flower_0.png"),
+			preload("res://assets/resources/world/flowers/autumn/flower_1.png"),
+			preload("res://assets/resources/world/flowers/autumn/flower_2.png"),
+			preload("res://assets/resources/world/flowers/autumn/flower_3.png")
+		],
+		WorldCycle.Season.WINTER:
+		[
+			preload("res://assets/resources/world/flowers/winter/snowdrift_0.png"),
+			preload("res://assets/resources/world/flowers/winter/snowdrift_1.png"),
+			preload("res://assets/resources/world/flowers/winter/snowdrift_2.png"),
+			preload("res://assets/resources/world/flowers/winter/snowdrift_3.png")
+		]
+	}
 }
 
 const SHADOWS: Dictionary = {
@@ -167,7 +252,15 @@ const SHADOWS: Dictionary = {
 	],
 	NatureType.BUSH:
 	{
-		WorldCycle.Season.SPRING: [],
+		WorldCycle.Season.SPRING:
+		[
+			preload("res://assets/resources/world/bush/spring/shadow_0.png"),
+			preload("res://assets/resources/world/bush/spring/shadow_1.png"),
+			preload("res://assets/resources/world/bush/spring/shadow_2.png"),
+			preload("res://assets/resources/world/bush/spring/shadow_3.png"),
+			preload("res://assets/resources/world/bush/spring/shadow_4.png"),
+			preload("res://assets/resources/world/bush/spring/shadow_5.png")
+		],
 		WorldCycle.Season.SUMMER:
 		[
 			preload("res://assets/resources/world/bush/summer/shadow_0.png"),
@@ -177,8 +270,24 @@ const SHADOWS: Dictionary = {
 			preload("res://assets/resources/world/bush/summer/shadow_4.png"),
 			preload("res://assets/resources/world/bush/summer/shadow_5.png")
 		],
-		WorldCycle.Season.AUTUMN: [],
-		WorldCycle.Season.WINTER: []
+		WorldCycle.Season.AUTUMN:
+		[
+			preload("res://assets/resources/world/bush/autumn/shadow_0.png"),
+			preload("res://assets/resources/world/bush/autumn/shadow_1.png"),
+			preload("res://assets/resources/world/bush/autumn/shadow_2.png"),
+			preload("res://assets/resources/world/bush/autumn/shadow_3.png"),
+			preload("res://assets/resources/world/bush/autumn/shadow_4.png"),
+			preload("res://assets/resources/world/bush/autumn/shadow_5.png")
+		],
+		WorldCycle.Season.WINTER:
+		[
+			preload("res://assets/resources/world/bush/winter/shadow_0.png"),
+			preload("res://assets/resources/world/bush/winter/shadow_1.png"),
+			preload("res://assets/resources/world/bush/winter/shadow_2.png"),
+			preload("res://assets/resources/world/bush/winter/shadow_3.png"),
+			preload("res://assets/resources/world/bush/winter/shadow_4.png"),
+			preload("res://assets/resources/world/bush/winter/shadow_5.png")
+		]
 	},
 	NatureType.WEED:
 	{
@@ -229,7 +338,17 @@ const SHADOWS: Dictionary = {
 	},
 	NatureType.LONG_WEED:
 	{
-		WorldCycle.Season.SPRING: [],
+		WorldCycle.Season.SPRING:
+		[
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_0.png"),
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_1.png"),
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_2.png"),
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_3.png"),
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_4.png"),
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_5.png"),
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_6.png"),
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_7.png"),
+		],
 		WorldCycle.Season.SUMMER:
 		[
 			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_0.png"),
@@ -241,8 +360,28 @@ const SHADOWS: Dictionary = {
 			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_6.png"),
 			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_7.png"),
 		],
-		WorldCycle.Season.AUTUMN: [],
-		WorldCycle.Season.WINTER: []
+		WorldCycle.Season.AUTUMN:
+		[
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_0.png"),
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_1.png"),
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_2.png"),
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_3.png"),
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_4.png"),
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_5.png"),
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_6.png"),
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_7.png"),
+		],
+		WorldCycle.Season.WINTER:
+		[
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_0.png"),
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_1.png"),
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_2.png"),
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_3.png"),
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_4.png"),
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_5.png"),
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_6.png"),
+			preload("res://assets/resources/world/long_weed/summer/shadow/sprite_7.png"),
+		]
 	},
 	NatureType.STONE:
 	[
@@ -270,7 +409,38 @@ const SHADOWS: Dictionary = {
 		preload("res://assets/resources/world/stumps/shadow_3.png"),
 		preload("res://assets/resources/world/stumps/shadow_4.png"),
 		preload("res://assets/resources/world/stumps/shadow_5.png")
-	]
+	],
+	NatureType.FLOWERS:
+	{
+		WorldCycle.Season.SPRING:
+		[
+			preload("res://assets/resources/world/flowers/spring/shadow_0.png"),
+			preload("res://assets/resources/world/flowers/spring/shadow_1.png"),
+			preload("res://assets/resources/world/flowers/spring/shadow_2.png"),
+			preload("res://assets/resources/world/flowers/spring/shadow_3.png")
+		],
+		WorldCycle.Season.SUMMER:
+		[
+			preload("res://assets/resources/world/flowers/summer/shadow_0.png"),
+			preload("res://assets/resources/world/flowers/summer/shadow_1.png"),
+			preload("res://assets/resources/world/flowers/summer/shadow_2.png"),
+			preload("res://assets/resources/world/flowers/summer/shadow_3.png")
+		],
+		WorldCycle.Season.AUTUMN:
+		[
+			preload("res://assets/resources/world/flowers/autumn/shadow_0.png"),
+			preload("res://assets/resources/world/flowers/autumn/shadow_1.png"),
+			preload("res://assets/resources/world/flowers/autumn/shadow_2.png"),
+			preload("res://assets/resources/world/flowers/autumn/shadow_3.png")
+		],
+		WorldCycle.Season.WINTER:
+		[
+			preload("res://assets/resources/world/flowers/winter/shadow_0.png"),
+			preload("res://assets/resources/world/flowers/winter/shadow_1.png"),
+			preload("res://assets/resources/world/flowers/winter/shadow_2.png"),
+			preload("res://assets/resources/world/flowers/winter/shadow_3.png")
+		]
+	}
 }
 
 const MAX_TREE: int = 1000
@@ -280,17 +450,18 @@ const MAX_LONG_WEED: int = 300
 const MAX_STONE: int = 600
 const MAX_BOULDERS: int = 150
 const MAX_STUMPS: int = 100
+const MAX_FLOWERS: int = 500
 
 const AMPLITUDE_COEFFICIENT: Array[float] = [0.1, 0.2, 0.21, 0.05]
-const TIME_SCALE_COEFFICIENT: Array[float] = [0.2, 0.5, 0.2, 0.2]
+const TIME_SCALE_COEFFICIENT: Array[float] = [0.2, 0.3, 0.2, 0.2]
 const NOISE_SCALE_COEFFICIENT: Array[float] = [0.04, 0.01, 0.01, 0.01]
 const SHADER_SOURCE: Shader = preload("res://assets/shaders/wind.gdshader")
 const NATURES_NODE: Dictionary = {
 	NatureType.TREE:
 	{
 		"max": MAX_TREE,
-		"id": [1,2,3],
-		"value": [[1,5], [1,10], [2,7]],
+		"id": [1, 2, 3],
+		"value": [[1, 5], [1, 10], [2, 7]],
 		"sample": "farming/tree_destroy",
 		"area_size": Vector2i(1, 1),
 		"sprite_offset": Vector2i(0, -16),
@@ -300,7 +471,7 @@ const NATURES_NODE: Dictionary = {
 	NatureType.BUSH:
 	{
 		"id": [2, 3],
-		"value": [[1,10], [2,7]],
+		"value": [[1, 10], [2, 7]],
 		"max": MAX_BUSH,
 		"sample": "farming/weed_destroy",
 		"area_size": Vector2i(2, 2),
@@ -310,6 +481,8 @@ const NATURES_NODE: Dictionary = {
 	},
 	NatureType.WEED:
 	{
+		"id": [5],
+		"value": [1, 3],
 		"max": MAX_WEED,
 		"sample": "farming/weed_destroy",
 		"area_size": Vector2i(1, 1),
@@ -319,6 +492,8 @@ const NATURES_NODE: Dictionary = {
 	},
 	NatureType.LONG_WEED:
 	{
+		"id": [5],
+		"value": [5, 10],
 		"max": MAX_LONG_WEED,
 		"sample": "farming/weed_destroy",
 		"area_size": Vector2i(1, 1),
@@ -328,9 +503,9 @@ const NATURES_NODE: Dictionary = {
 	},
 	NatureType.STONE:
 	{
-		"max": MAX_STONE,
-		"id": [3],
+		"id": [4],
 		"value": [1, 2],
+		"max": MAX_STONE,
 		"sample": "farming/stone_destroy",
 		"area_size": Vector2i(1, 1),
 		"sprite_offset": Vector2i(0, 0),
@@ -339,9 +514,9 @@ const NATURES_NODE: Dictionary = {
 	},
 	NatureType.BOULDERS:
 	{
-		"max": MAX_BOULDERS,
-		"id": [3],
+		"id": [4],
 		"value": [5, 20],
+		"max": MAX_BOULDERS,
 		"sample": "farming/stone_destroy",
 		"area_size": Vector2i(2, 2),
 		"sprite_offset": Vector2i(8, 8),
@@ -350,9 +525,18 @@ const NATURES_NODE: Dictionary = {
 	},
 	NatureType.STUMP:
 	{
-		"max": MAX_STUMPS,
 		"id": [1],
 		"value": [1, 1],
+		"max": MAX_STUMPS,
+		"sample": "farming/tree_destroy",
+		"area_size": Vector2i(1, 1),
+		"sprite_offset": Vector2i(0, 0),
+		"collision_size": Vector2i(0, 0),
+		"collision_offset": Vector2i(0, 0)
+	},
+	NatureType.FLOWERS:
+	{
+		"max": MAX_FLOWERS,
 		"sample": "farming/tree_destroy",
 		"area_size": Vector2i(1, 1),
 		"sprite_offset": Vector2i(0, 0),
@@ -505,6 +689,7 @@ func spawn() -> void:
 	create_nature(NatureType.STONE)
 	create_nature(NatureType.BOULDERS)
 	create_nature(NatureType.STUMP)
+	create_nature(NatureType.FLOWERS)
 	create_mushrooms()
 
 
@@ -637,9 +822,7 @@ func add_nature_node(
 							if id.size() > 1 && id.size() == value.size():
 								for i in id.size():
 									if Items.items.has(id[i]) && !value.is_empty():
-										Inventory.add_item(
-											id[i], randi_range(value[i][0], value[i][1])
-										)
+										Inventory.add_item(id[i], randi_range(value[i][0], value[i][1]))
 							else:
 								if Items.items.has(int(id[0])) && !value.is_empty():
 									Inventory.add_item(int(id[0]), randi_range(value[0], value[1]))
@@ -654,7 +837,6 @@ func add_nature_node(
 	)
 
 	area.add_child(collision)
-
 	parent.set_position(tilemap.map_to_local(pos))
 	parent.add_child(sprite)
 	parent.add_child(area)
@@ -747,10 +929,14 @@ func create_mushrooms() -> void:
 
 	var value: int = 0
 	match cycle.season:
-		WorldCycle.Season.SPRING: value = MUSHROOM_SPRING
-		WorldCycle.Season.SUMMER: value = MUSHROOM_SUMMER
-		WorldCycle.Season.AUTUMN: value = MUSHROOM_AUTUMN
-		WorldCycle.Season.WINTER: value = MUSHROOM_WINTER
+		WorldCycle.Season.SPRING:
+			value = MUSHROOM_SPRING
+		WorldCycle.Season.SUMMER:
+			value = MUSHROOM_SUMMER
+		WorldCycle.Season.AUTUMN:
+			value = MUSHROOM_AUTUMN
+		WorldCycle.Season.WINTER:
+			value = MUSHROOM_WINTER
 
 	var mushroom_id: int = -1
 	var current_position: int = -1
