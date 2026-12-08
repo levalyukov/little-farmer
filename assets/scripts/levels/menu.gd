@@ -55,8 +55,8 @@ func _ready() -> void:
 	if is_instance_valid(shadow):
 		shadow.self_modulate = WeatherManager.CANVAS_COLOR
 
-	# if is_instance_valid(cycle):
-	# 	update_sample()
+	if is_instance_valid(cycle):
+		update_sample()
 
 	if is_instance_valid(tilemap) && is_instance_valid(nature):
 		update_season()
@@ -75,6 +75,7 @@ func _ready() -> void:
 		canvas.add_child(clouds_updater)
 
 		canvas.self_modulate = WeatherManager.CANVAS_COLOR
+
 	GameData.settings_load()
 	UIManager.blackout.blackout(false)
 
@@ -83,15 +84,18 @@ func update_sample() -> void:
 	var time: Dictionary = Time.get_time_dict_from_system()
 
 	if time.hour >= 5 && time.hour <= 7:
-		cycle.color = CYCLE_GRADIENT.gradient.sample(0.5)
+		cycle.color = CYCLE_GRADIENT.gradient.sample(0.45)
 
-	if time.hour >= 8 && time.hour <= 11:
+	if time.hour >= 8 && time.hour < 12:
 		cycle.color = CYCLE_GRADIENT.gradient.sample(0.65)
 
-	if time.hour >= 12 && time.hour <= 15:
+	if time.hour >= 12 && time.hour < 16:
 		cycle.color = CYCLE_GRADIENT.gradient.sample(1.0)
 
-	if time.hour >= 16 && time.hour <= 19:
+	if time.hour >= 16 && time.hour <= 17:
+		cycle.color = CYCLE_GRADIENT.gradient.sample(0.65)
+
+	if time.hour >= 18 && time.hour <= 19:
 		cycle.color = CYCLE_GRADIENT.gradient.sample(0.55)
 
 	if time.hour >= 20 && time.hour <= 22:
@@ -127,7 +131,7 @@ func update_season() -> void:
 		update_buildings(WorldCycle.Season.AUTUMN)
 		update_natures(WorldCycle.Season.AUTUMN)
 
-	if date.month >= 12 && date.month <= 2:
+	if date.month >= 12 || date.month <= 2:
 		tilemap.tile_set.get_source(0).texture = WINTER_GROUND
 		tilemap.tile_set.get_source(1).texture = WINTER_ROADS
 		tilemap.tile_set.get_source(2).texture = WINTER_FARMLANDS
@@ -137,6 +141,7 @@ func update_season() -> void:
 
 		var farmlands: Array[Vector2i] = tilemap.get_used_cells(2)
 		var waterings: Array[Vector2i] = tilemap.get_used_cells(3)
+
 		if !farmlands.is_empty():
 			for f in farmlands:
 				tilemap.erase_cell(2, f)
@@ -213,3 +218,12 @@ func clouds_spawn() -> void:
 	clouds[sprite.name] = {}
 	clouds[sprite.name]["node"] = sprite
 	clouds[sprite.name]["lifetime"] = randi_range(20, 40)
+
+
+func check_event() -> void:
+	match EventsManager.has_event():
+		EventsManager.Events.HALLOWEEN:
+			house.texture = preload("res://assets/resources/events/hallowen/buildings/house.png")
+			storage.texture = preload("res://assets/resources/events/hallowen/buildings/storage.png")
+			mailbox.texture = preload("res://assets/resources/events/hallowen/buildings/mailbox.png")
+			cycle.color = CYCLE_GRADIENT.gradient.sample(0.2)
