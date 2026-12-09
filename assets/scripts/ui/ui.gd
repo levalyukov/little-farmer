@@ -57,15 +57,21 @@ func get_ui(node_name: String) -> Control:
 	return node
 
 
-func button_pressed() -> void:
-	SoundManager.play_sound("ui/click")
+func button_register(node:Button) -> void:
+	node.pressed.connect(_button_pressed.bind(node))
+	node.mouse_entered.connect(_button_hovered.bind(node))
+	node.mouse_exited.connect(_button_exited.bind(node))
+
+func _button_pressed(node: Node) -> void:
+	if !node.disabled:
+		SoundManager.play_sound("ui/click")
 
 
-func button_hovered(disabled: bool = false) -> void:
+func _button_hovered(node: Node, disabled: bool = false) -> void:
 	if !disabled:
 		SoundManager.play_sound("ui/hover")
-		cursor.set_cursor(Cursor.States.ACTIVE)
+		cursor.change_cursor(node, Cursor.States.ACTIVE)
 
 
-func button_exited() -> void:
-	UIManager.cursor.set_cursor(UIManager.cursor.States.DEFAULT)
+func _button_exited(node: Node) -> void:
+	UIManager.cursor.change_cursor(node, UIManager.cursor.States.DEFAULT)
