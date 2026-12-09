@@ -1,6 +1,6 @@
 extends Control
 
-@onready var build_manager:BuildManager = get_tree().current_scene.build
+@onready var build_manager: BuildManager = get_tree().current_scene.build
 
 @onready var anim: AnimationPlayer = $Animation
 @onready var navmenu: BoxContainer = $Main/Scroll/NavMenu
@@ -17,7 +17,7 @@ extends Control
 @onready var exit: Button = $Exit
 
 enum Pages { ALL = -1, BUILDINGS, TERRAINS }
-const ICON: CompressedTexture2D = preload("res://assets/resources/ui/interactive/construct/blueprint.png")
+const ICON: CompressedTexture2D = preload("res://assets/resources/ui/_old/interactive/construct/blueprint.png")
 
 var page_index: Pages = Pages.ALL
 var sections: Array[String] = [tr("build_menu.all_blueprints"), tr("build_menu.buildings"), tr("build_menu.terrains")]
@@ -101,9 +101,7 @@ func _button_blueprint_create(blueprint_type: int, blueprint_id: int) -> Control
 	icon.set_custom_minimum_size(Vector2i(48, 48))
 
 	button.pressed.connect(func() -> void: _info_set(data, blueprint_type))
-	button.pressed.connect(UIManager.button_pressed)
-	button.mouse_entered.connect(UIManager.button_hovered)
-	button.mouse_exited.connect(UIManager.button_exited)
+	UIManager.button_register(button)
 
 	icon.texture = data["icon"] if data.has("icon") && data["icon"] is CompressedTexture2D else ICON
 	label.text = data["title"] if data.has("title") && data["title"] is String else "????????????????"
@@ -169,14 +167,16 @@ func _info_set(data: Dictionary, blueprint_type: int) -> void:
 	# * ибо тут два цикла... Позже
 	# * надо придумать как исправить
 
-	if (data.has("only")
-	&& data["only"] is bool
-	&& data["only"] == true) \
-	&& data.has("node") && build_manager.buildings.has(data["node"].get_state().get_node_name(0)):
+	if (
+		(data.has("only") && data["only"] is bool && data["only"] == true)
+		&& data.has("node")
+		&& build_manager.buildings.has(data["node"].get_state().get_node_name(0))
+	):
 		node_confirm.disabled = true
-		
+
 	else:
 		if data.has("resources") && data["resources"] is Dictionary && !data["resources"].is_empty():
+			node_confirm.disabled = false
 			for id in data["resources"]:
 				if data["resources"][id].has("amount") && data["resources"][id]["amount"] is int:
 					var inventory_item_amount: int = Inventory.get_item_amount(id)
@@ -198,10 +198,13 @@ func _info_set(data: Dictionary, blueprint_type: int) -> void:
 
 		node_confirm.pressed.connect(
 			(
-				_button_build.bind
-				(
-					data["node"], data["shadow"], data["resources"], 
-					data["size"], data["only"] if data.has("only") else false, data["dust"]
+				_button_build.bind(
+					data["node"],
+					data["shadow"],
+					data["resources"],
+					data["size"],
+					data["only"] if data.has("only") else false,
+					data["dust"]
 				)
 				if blueprint_type == Blueprints.BlueprintsType.BUILDINGS
 				else _button_terrain.bind(data)
@@ -210,22 +213,23 @@ func _info_set(data: Dictionary, blueprint_type: int) -> void:
 
 
 func _button_build(
-	node: PackedScene, 
-	shadow: CompressedTexture2D, 
-	resources: Dictionary, 
-	grid_size: Vector2i, 
-	only:bool = false,
+	node: PackedScene,
+	shadow: CompressedTexture2D,
+	resources: Dictionary,
+	grid_size: Vector2i,
+	only: bool = false,
 	dust: bool = false
 ) -> void:
+	
 	var data: Dictionary = \
 	{
 		"node": node, 
 		"shadow": shadow, 
 		"resources": resources, 
 		"dust": dust, #* Будут ли появляться частицы пыли или нет
-		"only": only #* Можно ли поставить больше одного объекта или нет
-	}
-
+		"only": only  #* Можно ли поставить больше одного объекта или нет
+	}  
+	  
 	var grid: Node2D = build_manager.grid_add(build_manager.GridModes.BUILD, grid_size)
 	if grid:
 		grid.node = data
@@ -271,22 +275,9 @@ func _label_emtpy_create() -> void:
 
 
 func _init_buttons() -> void:
-	confirm.pressed.connect(
-		func() -> void:
-			if confirm.visible && !confirm.disabled:
-				UIManager.button_pressed()
-	)
-
-	confirm.mouse_entered.connect(
-		func() -> void:
-			if confirm.visible && !confirm.disabled:
-				UIManager.button_hovered()
-	)
-
+	UIManager.button_register(confirm)
+	UIManager.button_register(exit)
 	exit.pressed.connect(func() -> void: _close())
-	exit.pressed.connect(UIManager.button_pressed)
-	exit.mouse_entered.connect(UIManager.button_hovered)
-	exit.mouse_exited.connect(UIManager.button_exited)
 
 	if navmenu && navmenu.get_children().is_empty() && !sections.is_empty():
 		for index in sections.size():
@@ -296,18 +287,13 @@ func _init_buttons() -> void:
 			button.pressed.connect(
 				func() -> void:
 					match index:
-						1:
-							page_index = Pages.BUILDINGS
-						2:
-							page_index = Pages.TERRAINS
-						_:
-							page_index = Pages.ALL
+						1: page_index = Pages.BUILDINGS
+						2: page_index = Pages.TERRAINS
+						_: page_index = Pages.ALL
 					update()
 			)
 
-			button.pressed.connect(UIManager.button_pressed)
-			button.mouse_entered.connect(UIManager.button_hovered)
-			button.mouse_exited.connect(UIManager.button_exited)
+			UIManager.button_register(button)
 			navmenu.add_child(button)
 
 
