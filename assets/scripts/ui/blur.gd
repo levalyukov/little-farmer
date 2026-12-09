@@ -1,6 +1,6 @@
 class_name BlurEffect extends ColorRect
 
-const MAX: float = 1.0
+const MAX: float = 2.0
 const MIN: float = 0.0
 const SPEED: float = 0.2
 const EPSILON: float = 0.001
