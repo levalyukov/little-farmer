@@ -1,35 +1,20 @@
-[gd_scene load_steps=20 format=3 uid="uid://c50737uagx074"]
+[gd_scene load_steps=18 format=3 uid="uid://c50737uagx074"]
 
 [ext_resource type="Shader" path="res://assets/shaders/pixel.gdshader" id="1_6tghq"]
 [ext_resource type="Script" path="res://assets/scripts/ui/hud/hud.gd" id="2_6exmq"]
-[ext_resource type="Texture2D" uid="uid://xawi3wfa2nr" path="res://assets/resources/ui/menu_background.png" id="3_tpt07"]
-[ext_resource type="Texture2D" uid="uid://3dy58taxdk3l" path="res://assets/resources/ui/interactive/hud/balance.png" id="4_6snci"]
-[ext_resource type="Texture2D" uid="uid://bickhg0c5alsb" path="res://assets/resources/ui/interactive/hud/clock.png" id="5_2xls5"]
-[ext_resource type="Texture2D" uid="uid://bx1ritr2qjq8" path="res://assets/resources/ui/big_button_default.png" id="6_ptflr"]
-[ext_resource type="Texture2D" uid="uid://d3m1qyupb8huo" path="res://assets/resources/ui/big_button_hover.png" id="7_5mbwr"]
+[ext_resource type="Texture2D" uid="uid://burh6tv6lw2nt" path="res://assets/resources/ui/panels/bg-4.png" id="3_5ruyt"]
+[ext_resource type="Texture2D" uid="uid://bwrhnt6uasgj7" path="res://assets/resources/ui/hud/clock.png" id="3_uvxsm"]
+[ext_resource type="Texture2D" uid="uid://bf8oxskdwtykb" path="res://assets/resources/ui/hud/money.png" id="4_22tox"]
+[ext_resource type="LabelSettings" uid="uid://bfjmojgwsqih6" path="res://assets/resources/ui/fonts/text.tres" id="5_nmmfq"]
+[ext_resource type="Texture2D" uid="uid://bhiu7lui5riei" path="res://assets/resources/ui/panels/bg-5.png" id="6_r1v5s"]
+[ext_resource type="Texture2D" uid="uid://dmwxavt1x7qpj" path="res://assets/resources/ui/hud/hammer.png" id="8_cm5p6"]
+[ext_resource type="Texture2D" uid="uid://prvnnsb05scs" path="res://assets/resources/ui/hud/watering.png" id="10_4c1sl"]
+[ext_resource type="Texture2D" uid="uid://cevikwhscxdby" path="res://assets/resources/ui/hud/trash.png" id="10_jahr5"]
+[ext_resource type="Texture2D" uid="uid://bfpj2njvu6gtu" path="res://assets/resources/ui/hud/shovel.png" id="11_cvbrh"]
+[ext_resource type="Texture2D" uid="uid://d1ibsrvj4a0p1" path="res://assets/resources/ui/hud/sickle.png" id="13_rmc5h"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lbeot"]
 shader = ExtResource("1_6tghq")
-
-[sub_resource type="LabelSettings" id="LabelSettings_ndn7m"]
-font_size = 18
-
-[sub_resource type="LabelSettings" id="LabelSettings_686lw"]
-font_size = 18
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xa3n2"]
-texture = ExtResource("6_ptflr")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a7ups"]
-texture = ExtResource("7_5mbwr")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s8cn6"]
-texture = ExtResource("6_ptflr")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dwt7u"]
-texture = ExtResource("6_ptflr")
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rve4q"]
 
 [sub_resource type="Animation" id="Animation_188c6"]
 length = 0.001
@@ -112,320 +97,228 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="Bars" type="HBoxContainer" parent="Main"]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Balance" type="Control" parent="Main/Bars"]
-custom_minimum_size = Vector2(256, 0)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Panel" type="NinePatchRect" parent="Main/Bars/Balance"]
-layout_mode = 0
-offset_right = 256.0
-offset_bottom = 64.0
-mouse_filter = 0
-texture = ExtResource("3_tpt07")
-patch_margin_left = 16
-patch_margin_top = 16
-patch_margin_right = 16
-patch_margin_bottom = 16
-
-[node name="Margin" type="MarginContainer" parent="Main/Bars/Balance"]
-layout_mode = 0
-offset_left = 17.0
-offset_top = 10.0
-offset_right = 244.0
-offset_bottom = 52.0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Main/Bars/Balance/Margin"]
-layout_mode = 2
-
-[node name="Icon" type="MarginContainer" parent="Main/Bars/Balance/Margin/HBoxContainer"]
-layout_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="Main/Bars/Balance/Margin/HBoxContainer/Icon"]
-layout_mode = 2
-texture = ExtResource("4_6snci")
-expand_mode = 2
-stretch_mode = 5
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="Main/Bars/Balance/Margin"]
-layout_mode = 2
-alignment = 2
-
-[node name="Label" type="MarginContainer" parent="Main/Bars/Balance/Margin/HBoxContainer2"]
-layout_mode = 2
-theme_override_constants/margin_right = 4
-
-[node name="Label" type="Label" parent="Main/Bars/Balance/Margin/HBoxContainer2/Label"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-label_settings = SubResource("LabelSettings_ndn7m")
-horizontal_alignment = 2
-
-[node name="Time" type="Control" parent="Main/Bars"]
-custom_minimum_size = Vector2(256, 0)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Panel" type="NinePatchRect" parent="Main/Bars/Time"]
-layout_mode = 0
-offset_right = 256.0
-offset_bottom = 64.0
-mouse_filter = 0
-texture = ExtResource("3_tpt07")
-patch_margin_left = 16
-patch_margin_top = 16
-patch_margin_right = 16
-patch_margin_bottom = 16
-
-[node name="Margin" type="MarginContainer" parent="Main/Bars/Time"]
-layout_mode = 0
-offset_left = 17.0
-offset_top = 10.0
-offset_right = 244.0
-offset_bottom = 52.0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Main/Bars/Time/Margin"]
-layout_mode = 2
-
-[node name="Icon" type="MarginContainer" parent="Main/Bars/Time/Margin/HBoxContainer"]
-layout_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="Main/Bars/Time/Margin/HBoxContainer/Icon"]
-layout_mode = 2
-texture = ExtResource("5_2xls5")
-expand_mode = 2
-stretch_mode = 5
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="Main/Bars/Time/Margin"]
-layout_mode = 2
-alignment = 2
-
-[node name="Label" type="MarginContainer" parent="Main/Bars/Time/Margin/HBoxContainer2"]
-layout_mode = 2
-theme_override_constants/margin_right = 4
-
-[node name="Label" type="Label" parent="Main/Bars/Time/Margin/HBoxContainer2/Label"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-label_settings = SubResource("LabelSettings_686lw")
-horizontal_alignment = 2
-
-[node name="Debug" type="Control" parent="Main/Bars"]
-layout_mode = 2
-size_flags_horizontal = 10
-
-[node name="Label" type="Label" parent="Main/Bars/Debug"]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 23.0
-grow_horizontal = 0
-horizontal_alignment = 2
-
-[node name="Tools" type="HBoxContainer" parent="Main"]
+[node name="Statistics" type="VBoxContainer" parent="Main"]
 layout_mode = 2
 size_flags_horizontal = 8
-size_flags_vertical = 8
-alignment = 2
+size_flags_vertical = 0
 
-[node name="Control" type="Control" parent="Main/Tools"]
+[node name="Container" type="MarginContainer" parent="Main/Statistics"]
+layout_mode = 2
+theme_override_constants/margin_bottom = 8
+
+[node name="HBox" type="VBoxContainer" parent="Main/Statistics/Container"]
 layout_mode = 2
 
-[node name="Panel" type="NinePatchRect" parent="Main/Tools/Control"]
-layout_mode = 0
-offset_left = -392.0
-offset_top = -88.0
-mouse_filter = 0
-texture = ExtResource("3_tpt07")
+[node name="Clock" type="MarginContainer" parent="Main/Statistics/Container/HBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Rect" type="NinePatchRect" parent="Main/Statistics/Container/HBox/Clock"]
+layout_mode = 2
+texture = ExtResource("3_5ruyt")
+region_rect = Rect2(0, 0, 128, 64)
+patch_margin_left = 44
+patch_margin_top = 20
+patch_margin_right = 40
+patch_margin_bottom = 20
+
+[node name="Margin" type="MarginContainer" parent="Main/Statistics/Container/HBox/Clock"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = -4
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = -4
+
+[node name="HBox" type="HBoxContainer" parent="Main/Statistics/Container/HBox/Clock/Margin"]
+layout_mode = 2
+
+[node name="MarginImage" type="MarginContainer" parent="Main/Statistics/Container/HBox/Clock/Margin/HBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 16
+
+[node name="Image" type="TextureRect" parent="Main/Statistics/Container/HBox/Clock/Margin/HBox/MarginImage"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("3_uvxsm")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="MarginText" type="MarginContainer" parent="Main/Statistics/Container/HBox/Clock/Margin/HBox"]
+layout_mode = 2
+theme_override_constants/margin_right = 8
+
+[node name="VBox" type="VBoxContainer" parent="Main/Statistics/Container/HBox/Clock/Margin/HBox/MarginText"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+
+[node name="Day" type="Label" parent="Main/Statistics/Container/HBox/Clock/Margin/HBox/MarginText/VBox"]
+layout_mode = 2
+text = "Day 7"
+label_settings = ExtResource("5_nmmfq")
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="Main/Statistics/Container/HBox/Clock/Margin/HBox/MarginText/VBox"]
+layout_mode = 2
+text = "3:30 PM"
+label_settings = ExtResource("5_nmmfq")
+horizontal_alignment = 1
+
+[node name="Balance" type="MarginContainer" parent="Main/Statistics/Container/HBox"]
+layout_mode = 2
+
+[node name="Rect" type="NinePatchRect" parent="Main/Statistics/Container/HBox/Balance"]
+layout_mode = 2
+texture = ExtResource("6_r1v5s")
 region_rect = Rect2(0, 0, 128, 64)
 patch_margin_left = 12
 patch_margin_top = 12
 patch_margin_right = 12
 patch_margin_bottom = 12
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
-[node name="Margin" type="MarginContainer" parent="Main/Tools/Control"]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -380.0
-offset_top = -76.0
-offset_right = -12.0
-offset_bottom = -12.0
-grow_horizontal = 0
-grow_vertical = 0
-
-[node name="Margin" type="MarginContainer" parent="Main/Tools/Control/Margin"]
+[node name="Margin" type="MarginContainer" parent="Main/Statistics/Container/HBox/Balance"]
 layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = -4
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = -4
 
-[node name="HBox" type="HBoxContainer" parent="Main/Tools/Control/Margin/Margin"]
+[node name="HBox" type="HBoxContainer" parent="Main/Statistics/Container/HBox/Balance/Margin"]
 layout_mode = 2
-
-[node name="Destroy" type="Control" parent="Main/Tools/Control/Margin/Margin/HBox"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-
-[node name="Main" type="MarginContainer" parent="Main/Tools/Control/Margin/Margin/HBox/Destroy"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Button" type="Button" parent="Main/Tools/Control/Margin/Margin/HBox/Destroy/Main"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_xa3n2")
-theme_override_styles/hover = SubResource("StyleBoxTexture_a7ups")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_s8cn6")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_dwt7u")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_rve4q")
-
-[node name="Margin" type="MarginContainer" parent="Main/Tools/Control/Margin/Margin/HBox/Destroy/Main"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
-
-[node name="Icon" type="TextureRect" parent="Main/Tools/Control/Margin/Margin/HBox/Destroy/Main/Margin"]
-custom_minimum_size = Vector2(16, 16)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Farming" type="Control" parent="Main/Tools/Control/Margin/Margin/HBox"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-
-[node name="Main" type="MarginContainer" parent="Main/Tools/Control/Margin/Margin/HBox/Farming"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Button" type="Button" parent="Main/Tools/Control/Margin/Margin/HBox/Farming/Main"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_xa3n2")
-theme_override_styles/hover = SubResource("StyleBoxTexture_a7ups")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_s8cn6")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_dwt7u")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_rve4q")
-
-[node name="Margin" type="MarginContainer" parent="Main/Tools/Control/Margin/Margin/HBox/Farming/Main"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
-
-[node name="Icon" type="TextureRect" parent="Main/Tools/Control/Margin/Margin/HBox/Farming/Main/Margin"]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Watering" type="Control" parent="Main/Tools/Control/Margin/Margin/HBox"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-
-[node name="Main" type="MarginContainer" parent="Main/Tools/Control/Margin/Margin/HBox/Watering"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Button" type="Button" parent="Main/Tools/Control/Margin/Margin/HBox/Watering/Main"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_xa3n2")
-theme_override_styles/hover = SubResource("StyleBoxTexture_a7ups")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_s8cn6")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_dwt7u")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_rve4q")
-
-[node name="Margin" type="MarginContainer" parent="Main/Tools/Control/Margin/Margin/HBox/Watering/Main"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
-
-[node name="Icon" type="TextureRect" parent="Main/Tools/Control/Margin/Margin/HBox/Watering/Main/Margin"]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Harvest" type="Control" parent="Main/Tools/Control/Margin/Margin/HBox"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-
-[node name="Main" type="MarginContainer" parent="Main/Tools/Control/Margin/Margin/HBox/Harvest"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Button" type="Button" parent="Main/Tools/Control/Margin/Margin/HBox/Harvest/Main"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_xa3n2")
-theme_override_styles/hover = SubResource("StyleBoxTexture_a7ups")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_s8cn6")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_dwt7u")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_rve4q")
-
-[node name="Margin" type="MarginContainer" parent="Main/Tools/Control/Margin/Margin/HBox/Harvest/Main"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
-
-[node name="Icon" type="TextureRect" parent="Main/Tools/Control/Margin/Margin/HBox/Harvest/Main/Margin"]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Build" type="Control" parent="Main/Tools/Control/Margin/Margin/HBox"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-size_flags_horizontal = 10
 size_flags_vertical = 0
 
-[node name="Main" type="MarginContainer" parent="Main/Tools/Control/Margin/Margin/HBox/Build"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Button" type="Button" parent="Main/Tools/Control/Margin/Margin/HBox/Build/Main"]
-custom_minimum_size = Vector2(64, 64)
+[node name="MarginImage" type="MarginContainer" parent="Main/Statistics/Container/HBox/Balance/Margin/HBox"]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_xa3n2")
-theme_override_styles/hover = SubResource("StyleBoxTexture_a7ups")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_s8cn6")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_dwt7u")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_rve4q")
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 12
 
-[node name="Margin" type="MarginContainer" parent="Main/Tools/Control/Margin/Margin/HBox/Build/Main"]
+[node name="Image" type="TextureRect" parent="Main/Statistics/Container/HBox/Balance/Margin/HBox/MarginImage"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_22tox")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Money" type="Label" parent="Main/Statistics/Container/HBox/Balance/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0"
+label_settings = ExtResource("5_nmmfq")
+horizontal_alignment = 2
+
+[node name="Actions" type="MarginContainer" parent="Main/Statistics"]
+layout_mode = 2
+theme_override_constants/margin_bottom = 8
+
+[node name="HBox" type="VBoxContainer" parent="Main/Statistics/Actions"]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Margin" type="MarginContainer" parent="Main/Statistics/Actions/HBox"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Main/Statistics/Actions/HBox/Margin"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Main/Statistics/Actions/HBox/Margin"]
+custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
+texture = ExtResource("8_cm5p6")
+expand_mode = 2
+stretch_mode = 5
 
-[node name="Icon" type="TextureRect" parent="Main/Tools/Control/Margin/Margin/HBox/Build/Main/Margin"]
+[node name="Actions" type="HBoxContainer" parent="Main"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+
+[node name="Container" type="MarginContainer" parent="Main/Actions"]
+layout_mode = 2
+
+[node name="Background" type="NinePatchRect" parent="Main/Actions/Container"]
+layout_mode = 2
+texture = ExtResource("3_5ruyt")
+patch_margin_left = 12
+patch_margin_top = 16
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="Buttons" type="MarginContainer" parent="Main/Actions/Container"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HBox" type="HBoxContainer" parent="Main/Actions/Container/Buttons"]
+layout_mode = 2
+
+[node name="Trash" type="MarginContainer" parent="Main/Actions/Container/Buttons/HBox"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Main/Actions/Container/Buttons/HBox/Trash"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Main/Actions/Container/Buttons/HBox/Trash"]
 layout_mode = 2
 mouse_filter = 2
+texture = ExtResource("10_jahr5")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Shovel" type="MarginContainer" parent="Main/Actions/Container/Buttons/HBox"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Main/Actions/Container/Buttons/HBox/Shovel"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Main/Actions/Container/Buttons/HBox/Shovel"]
+custom_minimum_size = Vector2(48, 64)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("11_cvbrh")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Watering" type="MarginContainer" parent="Main/Actions/Container/Buttons/HBox"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Main/Actions/Container/Buttons/HBox/Watering"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Main/Actions/Container/Buttons/HBox/Watering"]
+custom_minimum_size = Vector2(48, 64)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("10_4c1sl")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Sickle" type="MarginContainer" parent="Main/Actions/Container/Buttons/HBox"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Main/Actions/Container/Buttons/HBox/Sickle"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Main/Actions/Container/Buttons/HBox/Sickle"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("13_rmc5h")
+expand_mode = 2
+stretch_mode = 5
 
 [node name="Animation" type="AnimationPlayer" parent="."]
 libraries = {
