@@ -3,15 +3,14 @@ extends Control
 @onready var build: BuildManager = get_tree().current_scene.build
 
 @onready var anim: AnimationPlayer = $Animation
+@onready var container: GridContainer = $Window/HBox/Inventory/Panel/Margin/Scroll/Margin/Grid
+@onready var icon: TextureRect = $Window/HBox/Info/Scroll/VBox/Icon/TextureRect
+@onready var title: Label = $Window/HBox/Info/Scroll/VBox/Header/Label
+@onready var content: Label = $Window/HBox/Info/Scroll/VBox/Content/Label
+@onready var specifics: Label = $Window/HBox/Info/Scroll/VBox/Specifications/Label
+@onready var apply: Button = $Window/HBox/Info/Scroll/VBox/Apply/Button
+@onready var type: Label = $Window/HBox/Info/Scroll/VBox/Type/Label
 @onready var exit: Button = $Window/Close
-
-@onready var container: GridContainer = $Window/HBoxContainer/InventoryContent/Panel/Margin/Scroll/Margin/GridContainer
-@onready var icon: TextureRect = $Window/HBoxContainer/ItemContent/ScrollContainer/VBox/ItemIconContainer/Icon
-@onready var title: Label = $Window/HBoxContainer/ItemContent/ScrollContainer/VBox/HeaderContainer/Header
-@onready var content: Label = $Window/HBoxContainer/ItemContent/ScrollContainer/VBox/ContentContainer/Content
-@onready var specifics: Label = $Window/HBoxContainer/ItemContent/ScrollContainer/VBox/Specifications/Specifications
-@onready var apply: Button = $Window/HBoxContainer/ItemContent/ScrollContainer/VBox/ButtonContainer/Apply
-@onready var type: Label = $Window/HBoxContainer/ItemContent/ScrollContainer/VBox/Type/Type
 
 const INVENTORY_SLOT_SIZE: Vector2i = Vector2i(64, 64)
 
@@ -20,12 +19,9 @@ var selected_item_type: Array = []
 
 
 func _ready() -> void:
+	UIManager.button_register(exit)
+	UIManager.button_register(apply)
 	exit.pressed.connect(close)
-	exit.pressed.connect(UIManager.button_pressed)
-	exit.mouse_entered.connect(UIManager.button_hovered)
-
-	apply.pressed.connect(UIManager.button_pressed)
-	apply.mouse_entered.connect(UIManager.button_hovered)
 
 	anim.animation_finished.connect(
 		func(anim_name: StringName) -> void:
@@ -95,8 +91,7 @@ func _item_slot_create(item_id: int, item_value: int) -> Control:
 			_refresh_action_button(data)
 	)
 
-	button.pressed.connect(UIManager.button_pressed)
-	button.mouse_entered.connect(UIManager.button_hovered)
+	UIManager.button_register(button)
 
 	parent.add_child(button)
 	parent.add_child(sprite)
@@ -137,16 +132,15 @@ func _action_button(data: Dictionary) -> void:
 	if !data.has("type"):
 		return
 
-	# match data["type"]:
-	# 	Items.ItemsType.SEEDS:
-	# 		if is_instance_valid(build):
-	# 			var grid: Node2D = build.grid_add(BuildManager.GridModes.PLANT)
-	# 			if grid != null:
-	# 				var plant_data: Dictionary = Crops.get_crop(data["data"]["plant_id"])
-	# 				plant_data["inventory_item"] = self.selected_item_id
-	# 				grid.plant = plant_data
+	if Items.ItemsType.SEEDS in data["type"]:
+		if is_instance_valid(build):
+			var grid: Node2D = build.grid_add(BuildManager.GridModes.PLANT)
+			if grid != null:
+				var plant_data: Dictionary = Crops.get_crop(data["data"]["plant_id"])
+				plant_data["inventory_item"] = self.selected_item_id
+				grid.plant = plant_data
 
-	# 			self.close(true)
+			self.close(true)
 
 
 func close(without_hud: bool = false) -> void:

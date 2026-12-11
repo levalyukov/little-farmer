@@ -1,11 +1,11 @@
 [gd_scene load_steps=17 format=3 uid="uid://cjkwsdkyksvs3"]
 
-[ext_resource type="Theme" uid="uid://btsx1m2p0i620" path="res://assets/resources/theme.tres" id="1_ja32o"]
+[ext_resource type="Theme" uid="uid://btsx1m2p0i620" path="res://assets/resources/ui/theme.tres" id="1_ja32o"]
 [ext_resource type="Script" path="res://assets/scripts/ui/windows/inventory_ui.gd" id="2_tnkpj"]
-[ext_resource type="Texture2D" uid="uid://xawi3wfa2nr" path="res://assets/resources/ui/menu_background.png" id="3_qt576"]
-[ext_resource type="Texture2D" uid="uid://bln0bb6o2faoy" path="res://assets/resources/ui/interactive/inventory/slots_panel.png" id="4_ymoe2"]
-[ext_resource type="Texture2D" uid="uid://bfourek6duls8" path="res://assets/resources/ui/button_close_default.png" id="5_81s84"]
-[ext_resource type="Texture2D" uid="uid://yrltk755fjqj" path="res://assets/resources/ui/button_close_hover.png" id="6_2a1eb"]
+[ext_resource type="Texture2D" uid="uid://xawi3wfa2nr" path="res://assets/resources/ui/_old/menu_background.png" id="3_qt576"]
+[ext_resource type="Texture2D" uid="uid://bln0bb6o2faoy" path="res://assets/resources/ui/_old/inventory/slots_panel.png" id="4_ymoe2"]
+[ext_resource type="Texture2D" uid="uid://bfourek6duls8" path="res://assets/resources/ui/_old/button_close_default.png" id="5_81s84"]
+[ext_resource type="Texture2D" uid="uid://yrltk755fjqj" path="res://assets/resources/ui/_old/button_close_hover.png" id="6_2a1eb"]
 
 [sub_resource type="Theme" id="Theme_1fwai"]
 
@@ -110,7 +110,7 @@ patch_margin_top = 16
 patch_margin_right = 16
 patch_margin_bottom = 16
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Window"]
+[node name="HBox" type="HBoxContainer" parent="Window"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -125,11 +125,11 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="InventoryContent" type="VBoxContainer" parent="Window/HBoxContainer"]
+[node name="Inventory" type="VBoxContainer" parent="Window/HBox"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Panel" type="NinePatchRect" parent="Window/HBoxContainer/InventoryContent"]
+[node name="Panel" type="NinePatchRect" parent="Window/HBox/Inventory"]
 custom_minimum_size = Vector2(0, 377)
 layout_mode = 2
 size_flags_vertical = 3
@@ -140,7 +140,7 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="Margin" type="MarginContainer" parent="Window/HBoxContainer/InventoryContent/Panel"]
+[node name="Margin" type="MarginContainer" parent="Window/HBox/Inventory/Panel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -152,30 +152,30 @@ offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Scroll" type="ScrollContainer" parent="Window/HBoxContainer/InventoryContent/Panel/Margin"]
+[node name="Scroll" type="ScrollContainer" parent="Window/HBox/Inventory/Panel/Margin"]
 layout_mode = 2
 size_flags_vertical = 3
 theme = SubResource("Theme_1fwai")
 
-[node name="Margin" type="MarginContainer" parent="Window/HBoxContainer/InventoryContent/Panel/Margin/Scroll"]
+[node name="Margin" type="MarginContainer" parent="Window/HBox/Inventory/Panel/Margin/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
 
-[node name="GridContainer" type="GridContainer" parent="Window/HBoxContainer/InventoryContent/Panel/Margin/Scroll/Margin"]
+[node name="Grid" type="GridContainer" parent="Window/HBox/Inventory/Panel/Margin/Scroll/Margin"]
 custom_minimum_size = Vector2(325, 0)
 layout_mode = 2
 size_flags_horizontal = 8
 columns = 5
 
-[node name="Label" type="Label" parent="Window/HBoxContainer/InventoryContent"]
+[node name="Label" type="Label" parent="Window/HBox/Inventory"]
 visible = false
 layout_mode = 2
 size_flags_vertical = 2
 text = "inventory.available_slots"
 text_overrun_behavior = 3
 
-[node name="ItemContent" type="NinePatchRect" parent="Window/HBoxContainer"]
+[node name="Info" type="NinePatchRect" parent="Window/HBox"]
 custom_minimum_size = Vector2(325, 0)
 layout_mode = 2
 texture = ExtResource("4_ymoe2")
@@ -184,7 +184,7 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Window/HBoxContainer/ItemContent"]
+[node name="Scroll" type="ScrollContainer" parent="Window/HBox/Info"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -197,73 +197,73 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_1fwai")
 
-[node name="VBox" type="VBoxContainer" parent="Window/HBoxContainer/ItemContent/ScrollContainer"]
+[node name="VBox" type="VBoxContainer" parent="Window/HBox/Info/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
 
-[node name="ItemIconContainer" type="MarginContainer" parent="Window/HBoxContainer/ItemContent/ScrollContainer/VBox"]
+[node name="Icon" type="MarginContainer" parent="Window/HBox/Info/Scroll/VBox"]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="Icon" type="TextureRect" parent="Window/HBoxContainer/ItemContent/ScrollContainer/VBox/ItemIconContainer"]
+[node name="TextureRect" type="TextureRect" parent="Window/HBox/Info/Scroll/VBox/Icon"]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 size_flags_horizontal = 4
 expand_mode = 2
 stretch_mode = 5
 
-[node name="HeaderContainer" type="MarginContainer" parent="Window/HBoxContainer/ItemContent/ScrollContainer/VBox"]
+[node name="Header" type="MarginContainer" parent="Window/HBox/Info/Scroll/VBox"]
 layout_mode = 2
 theme_override_constants/margin_bottom = 8
 
-[node name="Header" type="Label" parent="Window/HBoxContainer/ItemContent/ScrollContainer/VBox/HeaderContainer"]
+[node name="Label" type="Label" parent="Window/HBox/Info/Scroll/VBox/Header"]
 layout_mode = 2
 label_settings = SubResource("LabelSettings_jj68h")
 horizontal_alignment = 1
 
-[node name="ContentContainer" type="MarginContainer" parent="Window/HBoxContainer/ItemContent/ScrollContainer/VBox"]
+[node name="Content" type="MarginContainer" parent="Window/HBox/Info/Scroll/VBox"]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 4
 
-[node name="Content" type="Label" parent="Window/HBoxContainer/ItemContent/ScrollContainer/VBox/ContentContainer"]
+[node name="Label" type="Label" parent="Window/HBox/Info/Scroll/VBox/Content"]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 autowrap_mode = 3
 
-[node name="Specifications" type="MarginContainer" parent="Window/HBoxContainer/ItemContent/ScrollContainer/VBox"]
+[node name="Specifications" type="MarginContainer" parent="Window/HBox/Info/Scroll/VBox"]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 16
 
-[node name="Specifications" type="Label" parent="Window/HBoxContainer/ItemContent/ScrollContainer/VBox/Specifications"]
+[node name="Label" type="Label" parent="Window/HBox/Info/Scroll/VBox/Specifications"]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 autowrap_mode = 2
 
-[node name="ButtonContainer" type="MarginContainer" parent="Window/HBoxContainer/ItemContent/ScrollContainer/VBox"]
+[node name="Apply" type="MarginContainer" parent="Window/HBox/Info/Scroll/VBox"]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_right = 20
 
-[node name="Apply" type="Button" parent="Window/HBoxContainer/ItemContent/ScrollContainer/VBox/ButtonContainer"]
+[node name="Button" type="Button" parent="Window/HBox/Info/Scroll/VBox/Apply"]
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 text_overrun_behavior = 3
 
-[node name="Type" type="MarginContainer" parent="Window/HBoxContainer/ItemContent/ScrollContainer/VBox"]
+[node name="Type" type="MarginContainer" parent="Window/HBox/Info/Scroll/VBox"]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 8
 
-[node name="Type" type="Label" parent="Window/HBoxContainer/ItemContent/ScrollContainer/VBox/Type"]
+[node name="Label" type="Label" parent="Window/HBox/Info/Scroll/VBox/Type"]
 layout_mode = 2
 
 [node name="Close" type="Button" parent="Window"]
