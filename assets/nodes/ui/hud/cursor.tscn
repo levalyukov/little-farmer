@@ -9,3 +9,6 @@ shader = ExtResource("1_w1kjs")
 [node name="Cursor" type="Node2D"]
 material = SubResource("ShaderMaterial_prqq6")
 script = ExtResource("1_h13cq")
+
+[node name="Hint" type="Sprite2D" parent="."]
+scale = Vector2(1.5, 1.5)
