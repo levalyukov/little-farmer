@@ -8,11 +8,10 @@ extends Node2D
 var id: int = 0
 var level: int = 0
 var max_level: int = -1
-var growed: bool = false
 
 
 func _ready() -> void:
-	if collision:
+	if collision != null:
 		collision.mouse_entered.connect(
 			func() -> void:
 				if sprite.material:
@@ -21,7 +20,7 @@ func _ready() -> void:
 					if (
 						build
 						&& build.buildings.has("Grid")
-						&& growed
+						&& get_parent().plants[self.name]["growed"]
 						&& build.buildings["Grid"] is Node2D
 						&& build.buildings["Grid"].mode == BuildManager.GridModes.HARVESTING
 					):
@@ -44,10 +43,38 @@ func _ready() -> void:
 						sprite.material.set_shader_parameter("success", false)
 						sprite.material.set_shader_parameter("destroy", false)
 						sprite.material.set_shader_parameter("highligth", true)
+
+						UIManager.cursor.change_cursor(self, Cursor.MouseStates.ACTIVE)
+						UIManager.tooltip.register_hover(
+							self,
+							(
+								"%s\n%d/%d %s"
+								% [
+									Crops.get_crop_name(id),
+									level,
+									max_level,
+									(
+										"Погибло"
+										if get_parent().plants[self.name]["dead"]
+										else (
+											"Выросло"
+											if get_parent().plants[self.name]["growed"]
+											else (
+												"Требует полива"
+												if !get_parent().plants[self.name]["watering"]
+												else "Растет"
+											)
+										)
+									)
+								]
+							)
+						)
 		)
 
 		collision.mouse_exited.connect(
 			func() -> void:
+				UIManager.cursor.reset_cursor(self)
+				UIManager.tooltip.unregister_hover(self)
 				if sprite.material:
 					sprite.material.set_shader_parameter("destroy", false)
 					sprite.material.set_shader_parameter("highligth", false)
@@ -55,7 +82,7 @@ func _ready() -> void:
 
 
 func update() -> void:
-	if !sprite:
+	if sprite == null:
 		return
 
 	level = clamp(level + 1, 1, max_level)
