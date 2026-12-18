@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://c50737uagx074"]
+[gd_scene load_steps=20 format=3 uid="uid://c50737uagx074"]
 
 [ext_resource type="Shader" path="res://assets/shaders/pixel.gdshader" id="1_6tghq"]
 [ext_resource type="Script" path="res://assets/scripts/ui/hud/hud.gd" id="2_6exmq"]
@@ -8,7 +8,9 @@
 [ext_resource type="LabelSettings" uid="uid://bfjmojgwsqih6" path="res://assets/resources/ui/fonts/text.tres" id="5_nmmfq"]
 [ext_resource type="Texture2D" uid="uid://bhiu7lui5riei" path="res://assets/resources/ui/panels/bg-5.png" id="6_r1v5s"]
 [ext_resource type="Texture2D" uid="uid://dmwxavt1x7qpj" path="res://assets/resources/ui/hud/hammer.png" id="8_cm5p6"]
+[ext_resource type="Texture2D" uid="uid://beu4qppdd6g8j" path="res://assets/resources/ui/hud/mail.png" id="9_pyiqj"]
 [ext_resource type="Texture2D" uid="uid://prvnnsb05scs" path="res://assets/resources/ui/hud/watering.png" id="10_4c1sl"]
+[ext_resource type="Texture2D" uid="uid://4ix36j0cbokd" path="res://assets/resources/ui/hud/book.png" id="10_htl3u"]
 [ext_resource type="Texture2D" uid="uid://cevikwhscxdby" path="res://assets/resources/ui/hud/trash.png" id="10_jahr5"]
 [ext_resource type="Texture2D" uid="uid://bfpj2njvu6gtu" path="res://assets/resources/ui/hud/shovel.png" id="11_cvbrh"]
 [ext_resource type="Texture2D" uid="uid://d1ibsrvj4a0p1" path="res://assets/resources/ui/hud/sickle.png" id="13_rmc5h"]
@@ -225,19 +227,63 @@ theme_override_constants/margin_bottom = 8
 layout_mode = 2
 size_flags_horizontal = 8
 
-[node name="Margin" type="MarginContainer" parent="Main/Statistics/Actions/HBox"]
+[node name="Build" type="MarginContainer" parent="Main/Statistics/Actions/HBox"]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="Main/Statistics/Actions/HBox/Margin"]
+[node name="Button" type="Button" parent="Main/Statistics/Actions/HBox/Build"]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="Main/Statistics/Actions/HBox/Margin"]
+[node name="TextureRect" type="TextureRect" parent="Main/Statistics/Actions/HBox/Build"]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("8_cm5p6")
 expand_mode = 2
 stretch_mode = 5
+
+[node name="Inventory" type="MarginContainer" parent="Main/Statistics/Actions/HBox"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Main/Statistics/Actions/HBox/Inventory"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Main/Statistics/Actions/HBox/Inventory"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_uvxsm")
+expand_mode = 2
+stretch_mode = 5
+flip_h = true
+
+[node name="Mail" type="MarginContainer" parent="Main/Statistics/Actions/HBox"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Main/Statistics/Actions/HBox/Mail"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Main/Statistics/Actions/HBox/Mail"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_pyiqj")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="TutorialBook" type="MarginContainer" parent="Main/Statistics/Actions/HBox"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Main/Statistics/Actions/HBox/TutorialBook"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Main/Statistics/Actions/HBox/TutorialBook"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("10_htl3u")
+expand_mode = 2
+stretch_mode = 5
+flip_h = true
 
 [node name="Actions" type="HBoxContainer" parent="Main"]
 layout_mode = 2

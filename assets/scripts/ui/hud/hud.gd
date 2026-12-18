@@ -4,43 +4,29 @@ extends Control
 @onready var build: BuildManager = get_tree().current_scene.build
 
 @onready var anim: AnimationPlayer = $Animation
-@onready var destroy: Button = $Main/Tools/Control/Margin/Margin/HBox/Destroy/Main/Button
-@onready var farming: Button = $Main/Tools/Control/Margin/Margin/HBox/Farming/Main/Button
-@onready var watering: Button = $Main/Tools/Control/Margin/Margin/HBox/Watering/Main/Button
-@onready var harvest: Button = $Main/Tools/Control/Margin/Margin/HBox/Harvest/Main/Button
-@onready var building: Button = $Main/Tools/Control/Margin/Margin/HBox/Build/Main/Button
-@onready var destroy_icon: TextureRect = $Main/Tools/Control/Margin/Margin/HBox/Destroy/Main/Margin/Icon
-@onready var farming_icon: TextureRect = $Main/Tools/Control/Margin/Margin/HBox/Farming/Main/Margin/Icon
-@onready var watering_icon: TextureRect = $Main/Tools/Control/Margin/Margin/HBox/Watering/Main/Margin/Icon
-@onready var harvest_texture: TextureRect = $Main/Tools/Control/Margin/Margin/HBox/Harvest/Main/Margin/Icon
-@onready var build_icon: TextureRect = $Main/Tools/Control/Margin/Margin/HBox/Build/Main/Margin/Icon
-@onready var balance: Label = $Main/Bars/Balance/Margin/HBoxContainer2/Label/Label
-@onready var timedate: Label = $Main/Bars/Time/Margin/HBoxContainer2/Label/Label
-@onready var debug: Label = $Main/Bars/Debug/Label
+@onready var date: Label = $Main/Statistics/Container/HBox/Clock/Margin/HBox/MarginText/VBox/Day
+@onready var time: Label = $Main/Statistics/Container/HBox/Clock/Margin/HBox/MarginText/VBox/Time
+@onready var balance: Label = $Main/Statistics/Container/HBox/Balance/Margin/HBox/Money
 
-const ICONS: Dictionary = {
-	0: preload("res://assets/resources/ui/interactive/hud/tools/trash.png"),
-	1: preload("res://assets/resources/ui/interactive/hud/tools/hoe.png"),
-	2: preload("res://assets/resources/ui/interactive/hud/tools/watering_can.png"),
-	3: preload("res://assets/resources/ui/interactive/hud/tools/sickle.png"),
-	4: preload("res://assets/resources/ui/interactive/hud/tools/hammer.png")
-}
+@onready var trash: Button = $Main/Actions/Container/Buttons/HBox/Trash/Button
+@onready var shovel: Button = $Main/Actions/Container/Buttons/HBox/Shovel/Button
+@onready var watering: Button = $Main/Actions/Container/Buttons/HBox/Watering/Button
+@onready var sickle: Button = $Main/Actions/Container/Buttons/HBox/Sickle/Button
 
-var debug_mode: bool = true
+@onready var mail: Button = $Main/Statistics/Actions/HBox/Mail/Button
+@onready var building: Button = $Main/Statistics/Actions/HBox/Build/Button
+@onready var inventory: Button = $Main/Statistics/Actions/HBox/Inventory/Button
+@onready var book: Button = $Main/Statistics/Actions/HBox/TutorialBook/Button
+
+const SEPARATION: String = ","
 
 
 func _ready() -> void:
-	if !is_instance_valid(build):
-		printerr("BuildManager is NULL.")
+	if !is_instance_valid(build) || !is_instance_valid(cycle):
+		printerr("BuildManager or WorldCycle is NULL.")
 		return
 
-	if !is_instance_valid(cycle):
-		printerr("World cycle is NULL.")
-		return
-
-	_init_button()
-	_init_debug()
-
+	_update_balance(PlayerControl.balance)
 	_update_datetime(cycle.day, cycle.hours, cycle.minuts)
 	cycle.datetime_changed.connect(_update_datetime)
 
@@ -50,80 +36,56 @@ func _ready() -> void:
 			if animation_name != "show":
 				UIManager.remove_ui(self)
 	)
+
 	anim.play("show")
+	_init_hud()
 
 
-func _process(_delta: float) -> void:
-	if debug_mode:
-		debug.text = (
-			"FPS: "
-			+ str(Engine.get_frames_per_second())
-			+ "\nRAM: %d MB" % (OS.get_static_memory_usage() / 1024 / 1024)
-			+ "\nCPU: "
-			+ str(Performance.get_monitor(Performance.TIME_PROCESS))
-			+ "\nVulkan: "
-			+ str(RenderingServer.get_video_adapter_api_version())
-		)
+func _update_balance(value: int) -> void:
+	var format: String = ""
+	var counter: int = 0
 
+	for i in range(str(value).length() - 1, -1, -1):
+		counter += 1
+		format = str(value)[i] + format
+		if counter % 3 == 0 && i != 0:
+			format = SEPARATION + format
 
-func _init_debug() -> void:
-	set_process(true if debug_mode else false)
+	balance.text = format
 
 
 func _update_datetime(days: int, hours: int, minuts: int) -> void:
-	var time: String = str(hours) + ":" + str(minuts) + "0"
-	var date: String = tr("hud.date") + ": " + str(days)
-	self.timedate.text = time + "; " + date
+	time.text = str(hours) + ":" + str(minuts) + "0"
+	date.text = tr("hud.date") + ": " + str(days)
 
 
-func _init_button() -> void:
-	destroy_icon.texture = ICONS[0] if ICONS[0] is CompressedTexture2D else null
-	farming_icon.texture = ICONS[1] if ICONS[1] is CompressedTexture2D else null
-	watering_icon.texture = ICONS[2] if ICONS[2] is CompressedTexture2D else null
-	harvest_texture.texture = ICONS[3] if ICONS[3] is CompressedTexture2D else null
-	build_icon.texture = ICONS[4] if ICONS[4] is CompressedTexture2D else null
+func _init_hud() -> void:
+	var buttons: Array[Button] = [trash, shovel, watering, sickle]
+	var modes: Array[BuildManager.GridModes] = [
+		BuildManager.GridModes.DESTROY,
+		BuildManager.GridModes.FARMING,
+		BuildManager.GridModes.WATERING,
+		BuildManager.GridModes.HARVESTING
+	]
 
-	destroy.pressed.connect(
-		func() -> void:
-			build.grid_add(build.GridModes.DESTROY)
-			close()
-	)
+	for i in buttons.size():
+		UIManager.button_register(buttons[i])
+		buttons[i].pressed.connect(
+			func() -> void:
+				build.grid_add(modes[i])
+				anim.play("hide")
+		)
 
-	farming.pressed.connect(
-		func() -> void:
-			build.grid_add(build.GridModes.FARMING)
-			close()
-	)
-	watering.pressed.connect(
-		func() -> void:
-			build.grid_add(build.GridModes.WATERING)
-			close()
-	)
+	UIManager.button_register(book)
+	UIManager.button_register(mail)
+	UIManager.button_register(building)
+	UIManager.button_register(inventory)
 
-	harvest.pressed.connect(
-		func() -> void:
-			build.grid_add(build.GridModes.HARVESTING)
-			close()
-	)
-
-	building.pressed.connect(
-		func() -> void:
-			UIManager.add_ui(UIManager.MENUS.BUILD)
-			close()
-	)
-
-	destroy.pressed.connect(UIManager.button_pressed)
-	farming.pressed.connect(UIManager.button_pressed)
-	watering.pressed.connect(UIManager.button_pressed)
-	harvest.pressed.connect(UIManager.button_pressed)
-	building.pressed.connect(UIManager.button_pressed)
-
-	destroy.mouse_entered.connect(UIManager.button_hovered)
-	farming.mouse_entered.connect(UIManager.button_hovered)
-	watering.mouse_entered.connect(UIManager.button_hovered)
-	harvest.mouse_entered.connect(UIManager.button_hovered)
-	building.mouse_entered.connect(UIManager.button_hovered)
+	mail.pressed.connect(_choose_ui.bind(UIManager.MENUS.MAILBOX))
+	building.pressed.connect(_choose_ui.bind(UIManager.MENUS.BUILD))
+	inventory.pressed.connect(_choose_ui.bind(UIManager.MENUS.INVENTORY))
 
 
-func close() -> void:
+func _choose_ui(ui: PackedScene) -> void:
+	UIManager.add_ui(ui)
 	anim.play("hide")
