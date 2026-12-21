@@ -17,6 +17,7 @@ const MENUS: Dictionary = {
 }
 
 var ui: Dictionary
+var mouse_entered:bool = false 
 
 
 func add_ui(object: PackedScene, only: bool = true) -> Control:
@@ -49,29 +50,50 @@ func remove_ui(node: Control) -> bool:
 	return flag
 
 
+func create_ui(object: PackedScene) -> Control:
+	return object.instantiate() \
+	if object != null else null
+
+
 func get_ui(node_name: String) -> Control:
-	var node: Control = null
-	if ui.has(node_name):
-		node = ui[node_name]
-
-	return node
+	return ui[node_name] \
+	if ui.has(node_name) \
+	else null
 
 
-func button_register(node:Button) -> void:
+func button_register(node: Button) -> void:
+	if node == null:
+		return
+
 	node.pressed.connect(_button_pressed.bind(node))
 	node.mouse_entered.connect(_button_hovered.bind(node))
 	node.mouse_exited.connect(_button_exited.bind(node))
 
+func slider_register(node: Slider) -> void:
+	if node == null:
+		return
+
+	node.mouse_entered.connect(_slider_hovered.bind(node))
+	node.mouse_exited.connect(_slider_exited.bind(node))
+
+
 func _button_pressed(node: Node) -> void:
 	if !node.disabled:
-		SoundManager.play_sound("ui/click")
+		SoundManager.play_sound("ui/click", false)
 
-
-func _button_hovered(node: Node, disabled: bool = false) -> void:
-	if !disabled:
-		SoundManager.play_sound("ui/hover")
-		cursor.change_cursor(node, Cursor.States.ACTIVE)
-
+func _button_hovered(node: Node) -> void:
+	if !node.disabled:
+		if !mouse_entered: mouse_entered = true
+		SoundManager.play_sound("ui/hover", false)
+		cursor.change_cursor(node, Cursor.MouseStates.ACTIVE)
 
 func _button_exited(node: Node) -> void:
-	UIManager.cursor.change_cursor(node, UIManager.cursor.States.DEFAULT)
+	if mouse_entered: mouse_entered = false
+	UIManager.cursor.change_cursor(node, Cursor.MouseStates.DEFAULT)
+
+func _slider_hovered(node: Node) -> void:
+	SoundManager.play_sound("ui/hover", false)
+	cursor.change_cursor(node, Cursor.MouseStates.ACTIVE)
+
+func _slider_exited(node: Node) -> void:
+	UIManager.cursor.change_cursor(node, Cursor.MouseStates.DEFAULT)
