@@ -79,13 +79,13 @@ func handle_zoom(delta: float) -> void:
 			if current_zoom < CAMERA_MAX:
 				target_zoom = min(current_zoom + CAMERA_INCREMENT, CAMERA_MAX)
 				is_changing_zoom = true
-				SoundManager.play_sound("ui/zoom")
+				SoundManager.play_sound("ui/zoom", false)
 
 		if Input.is_action_just_released("mwd"):
 			if current_zoom > CAMERA_MIN:
 				target_zoom = max(current_zoom - CAMERA_INCREMENT, CAMERA_MIN)
 				is_changing_zoom = true
-				SoundManager.play_sound("ui/zoom")
+				SoundManager.play_sound("ui/zoom", false)
 
 	if is_changing_zoom:
 		current_zoom = lerp(current_zoom, target_zoom, CAMERA_SPEED * delta)

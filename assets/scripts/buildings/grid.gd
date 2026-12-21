@@ -2,12 +2,13 @@ extends Node2D
 
 @onready var farm: FarmingManager = get_tree().current_scene.farm
 @onready var build: BuildManager = get_tree().current_scene.build
+@onready var farming: FarmingManager = get_tree().current_scene.farm
 @onready var nature: NatureManager = get_tree().current_scene.nature
 @onready var tilemap: TileMap = get_tree().current_scene.tilemap
 @onready var prefabs: PrefabContainer = get_tree().current_scene.prefabs
 
-const GRID_NORMAL: CompressedTexture2D = preload("res://assets/resources/ui/interactive/hud/grid/default.png")
-const GRID_ERROR: CompressedTexture2D = preload("res://assets/resources/ui/interactive/hud/grid/error.png")
+const GRID_NORMAL: CompressedTexture2D = preload("res://assets/resources/buildings/grid/default.png")
+const GRID_ERROR: CompressedTexture2D = preload("res://assets/resources/buildings/grid/error.png")
 
 var mode: BuildManager.GridModes
 var size: Vector2i = Vector2i(4, 4)
@@ -23,33 +24,23 @@ var terrain: Array[int] = []
 
 
 func _ready() -> void:
-	if (
-		!is_instance_valid(build)
-		|| !is_instance_valid(tilemap)
-		|| !is_instance_valid(nature)
-		|| !is_instance_valid(prefabs)
-	):
-		printerr(
-			"BuildManager or TileMap or Nature or PrefabsContainer is NULL: ",
-			"\n\t",
-			build,
-			"\n\t",
-			tilemap,
-			"\n\t",
-			nature,
-			"\n\t",
-			prefabs
-		)
+	if !is_instance_valid(build)  \
+	|| !is_instance_valid(nature) \
+	|| !is_instance_valid(tilemap)\
+	|| !is_instance_valid(prefabs):
 		return
 
 	update_grid()
+	_grid_tooptip()
 
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouse:
 		_movement()
 		_collision_check()
-		if event is InputEventMouseButton && event.pressed && event.button_index == MOUSE_BUTTON_LEFT:
+		if event is InputEventMouseButton \
+		&& event.button_index == MOUSE_BUTTON_LEFT\
+		&& event.pressed:
 			_action()
 
 
@@ -72,6 +63,16 @@ func update_grid() -> void:
 			sprite.texture = GRID_ERROR
 			sprite.set_position(Vector2i(x * 16, y * 16))
 			self.add_child(sprite)
+
+
+func _grid_tooptip() -> void:
+	match mode:
+		BuildManager.GridModes.WATERING:
+			UIManager.tooltip.register_hover(self, "%s: %d/100" 
+				% ["Лейка", PlayerControl.watering_can])
+
+		_: UIManager.tooltip.unregister_hover(self)
+
 
 
 func _action() -> void:
@@ -101,7 +102,18 @@ func _action() -> void:
 
 			if !grid_positions.is_empty():
 				tilemap.set_cells_terrain_connect(tilemap.Layers.FARMLAND, grid_positions, 0, tilemap.Terrains.FARMING)
-				SoundManager.play_sound("farming/farming")
+				SoundManager.play_sound("farming/farming", false)
+				for vector in grid_positions:
+					var dust: Node2D = prefabs.create_prefab(
+						PrefabContainer.PrefabType.DUST, tilemap.map_to_local(Vector2i(vector.x, vector.y))
+					)
+
+					if dust != null:
+						var particles: CPUParticles2D = dust.get_node("CPUParticles2D")
+						particles.color = Color("#b372393d")
+						particles.amount = 4
+						particles.lifetime = 1.5
+						prefabs.add_prefab(dust)
 
 		BuildManager.GridModes.FERTILIZER:
 			pass
@@ -118,18 +130,32 @@ func _action() -> void:
 					&& grid.texture != GRID_ERROR
 				):
 					grid_positions.append(tilemap.local_to_map(grid.global_position))
-
+			
 			if !grid_positions.is_empty():
 				tilemap.set_cells_terrain_connect(tilemap.Layers.WATERING, grid_positions, 0, tilemap.Terrains.WATERING)
 
 				for i in grid_positions:
-					prefabs.add_prefab(PrefabContainer.PrefabType.WATERING, tilemap.map_to_local(i))
+					var watering: Node2D = prefabs.create_prefab(
+						PrefabContainer.PrefabType.WATERING, tilemap.map_to_local(i)
+					)
 
+					if watering != null:
+						var particles: CPUParticles2D = watering.get_node("CPUParticles2D")
+						if particles != null:
+							particles.amount = 64
+						else:
+							printerr("Particles of watering prefab is NULL.")
+						prefabs.add_prefab(watering)
+
+				PlayerControl.watering_can = clamp(PlayerControl.watering_can - 1, 0, 100)
+				UIManager.tooltip.register_hover(self, "%s: %d/100" % ["Лейка", PlayerControl.watering_can])
 				SoundManager.play_sound("farming/watering")
 
 		BuildManager.GridModes.HARVESTING:
 			for grid in self.get_children():
-				var crop: Node2D = farm.get_plant_by_coords(tilemap.local_to_map(grid.global_position))
+				var crop: Node2D = farm.get_plant_by_coords(
+					tilemap.map_to_local(tilemap.local_to_map(grid.global_position))
+				)
 				if crop && grid.texture != GRID_ERROR:
 					var crop_data: Dictionary = Crops.get_crop(crop.id)
 					if crop_data.is_empty() || !(crop_data.has("item_value") && crop_data["item_id"]):
@@ -149,7 +175,6 @@ func _action() -> void:
 				return
 
 			var grid_positions: Array[Vector2i] = []
-
 			for grid in self.get_children():
 				if (
 					(
@@ -169,7 +194,7 @@ func _action() -> void:
 					&& self.node["resources"] is Dictionary
 					&& !self.node["resources"].is_empty()
 				):
-					var access_flag: bool = true  # * Флаг, который разрешает создать объект
+					var access_flag: bool = true  #* Флаг, который разрешает создать объект
 					var required_resources: Dictionary = {}
 
 					for id in self.node["resources"]:
@@ -206,8 +231,7 @@ func _action() -> void:
 				var build_node: Node2D = build.add_build(
 					self.node["node"].instantiate() if self.node.has("node") else null,
 					self.node["shadow"] if self.node.has("shadow") else null,
-					tilemap.local_to_map(self.global_position),
-					grid_positions,
+					tilemap.local_to_map(self.global_position), grid_positions,
 					self.node["resources"] if self.node.has("resources") else {},
 					self.node["only"] if self.node.has("only") else false,
 					self.node["dust"] if self.node.has("dust") else false
@@ -223,14 +247,14 @@ func _action() -> void:
 						var sprite: Node = build_node.get_node("Sprite2D")
 						if sprite && sprite is Sprite2D && self.node["dust"]:
 							prefabs.add_prefab(
-								PrefabContainer.PrefabType.DUST,
-								self.global_position + sprite.position,
-								Vector2i(sprite.texture.get_width(), sprite.texture.get_height())
+								prefabs.create_prefab(
+									PrefabContainer.PrefabType.DUST,
+									self.global_position + sprite.position,
+									Vector2i(sprite.texture.get_width(), sprite.texture.get_height())
+								)
 							)
 
-					if self.node.has("only") 	\
-					&& self.node["only"] is bool\
-					&& self.node["only"] == true:
+					if self.node.has("only") && self.node["only"] is bool && self.node["only"] == true:
 						build.grid_remove()
 
 					SoundManager.play_sound("building/build")
@@ -239,26 +263,27 @@ func _action() -> void:
 
 		BuildManager.GridModes.PLANT:
 			for grid in self.get_children():
-				if grid.texture != GRID_ERROR:
-					if (
-						farm.add_plant(plant, tilemap.local_to_map(grid.global_position))
-						&& Inventory.get_item_amount(plant["inventory_item"]) > 0
-					):
-						tilemap.set_cell(
-							tilemap.Layers.CROPS,
-							tilemap.local_to_map(grid.global_position),
-							tilemap.SourcesAtlas.GROUND,
-							tilemap.PLANT_COLLISION
-						)
+				if (
+					grid.texture != GRID_ERROR
+					&& plant.has("inventory_item")
+					&& Inventory.get_item_amount(plant["inventory_item"]) > 0
+					&& farm.add_plant(plant, grid.global_position)
+				):
+					tilemap.set_cell(
+						tilemap.Layers.CROPS,
+						tilemap.local_to_map(grid.global_position),
+						tilemap.SourcesAtlas.GROUND,
+						tilemap.PLANT_COLLISION
+					)
 
-						Inventory.subject_item(plant["inventory_item"])
-						SoundManager.play_sound("farming/planting")
+					Inventory.subject_item(plant["inventory_item"])
+					SoundManager.play_sound("farming/planting")
 
-					if Inventory.get_item_amount(plant["inventory_item"]) < 1:
-						build.grid_remove()
+				if Inventory.get_item_amount(plant["inventory_item"]) < 1:
+					build.grid_remove()
 
 		BuildManager.GridModes.TERRAIN:
-			print("Hello, World!")
+			print(terrain)
 
 
 func _collision_check() -> void:
@@ -312,10 +337,23 @@ func _collision_check() -> void:
 
 			BuildManager.GridModes.FARMING:
 				if (
-					(tilemap.get_cell_source_id(tilemap.Layers.ROAD, tilemap.local_to_map(grid.global_position)) != -1)
-					&& (
-						tilemap.get_cell_source_id(tilemap.Layers.FARMLAND, tilemap.local_to_map(grid.global_position))
-						== -1
+					(
+						(
+							tilemap.get_cell_source_id(tilemap.Layers.ROAD, tilemap.local_to_map(grid.global_position))
+							!= -1
+						)
+						&& (
+							tilemap.get_cell_source_id(
+								tilemap.Layers.BUILDING, tilemap.local_to_map(grid.global_position)
+							)
+							== -1
+						)
+						&& (
+							tilemap.get_cell_source_id(
+								tilemap.Layers.FARMLAND, tilemap.local_to_map(grid.global_position)
+							)
+							== -1
+						)
 					)
 					&& (
 						tilemap
@@ -329,23 +367,24 @@ func _collision_check() -> void:
 			# 		self.layer_id = 1
 
 			BuildManager.GridModes.WATERING:
-				if (
-					(
-						tilemap.get_cell_source_id(tilemap.Layers.FARMLAND, tilemap.local_to_map(grid.global_position))
-						!= -1
-					)
-					&& (
-						tilemap.get_cell_source_id(tilemap.Layers.WATERING, tilemap.local_to_map(grid.global_position))
-						== -1
-					)
-				):
+				if PlayerControl.watering_can > 0 \
+				&& (tilemap.get_cell_source_id(
+					tilemap.Layers.FARMLAND, 
+					tilemap.local_to_map(grid.global_position
+				))!= -1 && tilemap.get_cell_source_id(
+					tilemap.Layers.WATERING, 
+					tilemap.local_to_map(grid.global_position
+				))== -1):
 					grid.texture = GRID_NORMAL
 
 			BuildManager.GridModes.HARVESTING:
-				var crop: Node2D = farm.get_plant_by_coords(tilemap.local_to_map(grid.global_position))
+				var crop: Node2D = farm.get_plant_by_coords(
+					tilemap.map_to_local(tilemap.local_to_map(grid.global_position))
+				)
+
 				if (
 					tilemap.get_cell_source_id(tilemap.Layers.CROPS, tilemap.local_to_map(grid.global_position)) != -1
-					&& (crop && crop.growed)
+					&& (crop && farm.plants.has(crop.name) && farm.plants[crop.name]["growed"])
 				):
 					grid.texture = GRID_NORMAL
 
@@ -361,6 +400,10 @@ func _collision_check() -> void:
 					)
 					&& (
 						tilemap.get_cell_source_id(tilemap.Layers.NATURE, tilemap.local_to_map(grid.global_position))
+						== -1
+					)
+					&& (
+						tilemap.get_cell_source_id(tilemap.Layers.COAST, tilemap.local_to_map(grid.global_position))
 						== -1
 					)
 					&& (
