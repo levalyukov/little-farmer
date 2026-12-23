@@ -1,24 +1,41 @@
-[gd_scene load_steps=5 format=3 uid="uid://b0wwd8c3hkfbu"]
+[gd_scene load_steps=11 format=3 uid="uid://dgcqbnp7pn3jn"]
 
-[ext_resource type="Texture2D" uid="uid://cp8buk3w8upu4" path="res://assets/resources/animal/chicken/white/idle.png" id="1_1kasb"]
-[ext_resource type="Script" path="res://assets/scripts/farming/chicken.gd" id="1_m6bmx"]
-[ext_resource type="Texture2D" uid="uid://bbyvy61pgsmgv" path="res://assets/resources/animal/chicken/white/shadow.png" id="3_ci7b3"]
+[ext_resource type="Script" path="res://assets/scripts/farming/chicken.gd" id="1_ujj4x"]
+[ext_resource type="Texture2D" uid="uid://cp8buk3w8upu4" path="res://assets/resources/animal/chicken/white/idle.png" id="2_um0g7"]
+[ext_resource type="Shader" path="res://assets/shaders/highlight.gdshader" id="3_84f0b"]
+[ext_resource type="Texture2D" uid="uid://cda8l64ac2wj7" path="res://assets/resources/animal/chicken/white/sitting.png" id="3_aybo2"]
+[ext_resource type="Texture2D" uid="uid://bbngxaytra70u" path="res://assets/resources/animal/chicken/white/movement-vertical.png" id="4_psmfy"]
+[ext_resource type="Texture2D" uid="uid://dr3cm0dp5tisl" path="res://assets/resources/animal/chicken/white/movement-horizontal.png" id="5_416ly"]
+[ext_resource type="Texture2D" uid="uid://mbiegdf6gmj8" path="res://assets/resources/animal/chicken/white/eating.png" id="6_7i60c"]
+[ext_resource type="Texture2D" uid="uid://bbyvy61pgsmgv" path="res://assets/resources/animal/chicken/white/shadow.png" id="7_rp6xi"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ljllm"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ps11p"]
+resource_local_to_scene = true
+shader = ExtResource("3_84f0b")
+shader_parameter/highligth = false
+shader_parameter/destroy = false
+shader_parameter/success = false
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ac181"]
 size = Vector2(16, 16)
 
 [node name="Chicken" type="CharacterBody2D"]
-z_index = 2
-script = ExtResource("1_m6bmx")
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_ujj4x")
+idle = ExtResource("2_um0g7")
+sitting = ExtResource("3_aybo2")
+movement_vertical = ExtResource("4_psmfy")
+movement_horizontal = ExtResource("5_416ly")
+eating = ExtResource("6_7i60c")
 
 [node name="Shadow" type="Sprite2D" parent="."]
-texture = ExtResource("3_ci7b3")
+modulate = Color(0, 0, 0, 0.129412)
+texture = ExtResource("7_rp6xi")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("1_1kasb")
-
-[node name="Agent2D" type="NavigationAgent2D" parent="."]
+material = SubResource("ShaderMaterial_ps11p")
+texture = ExtResource("2_um0g7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("RectangleShape2D_ljllm")
-disabled = true
+shape = SubResource("RectangleShape2D_ac181")
