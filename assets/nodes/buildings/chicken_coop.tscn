@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=3 uid="uid://bvwcylk12qrun"]
+
+[ext_resource type="Script" path="res://assets/scripts/buildings/chicken_coop.gd" id="1_ck0xc"]
+[ext_resource type="Shader" path="res://assets/shaders/highlight.gdshader" id="2_7la01"]
+[ext_resource type="Texture2D" uid="uid://m5ahgeecnved" path="res://assets/resources/buildings/chicken_coop/summer.png" id="2_8gblt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bkx37"]
+resource_local_to_scene = true
+shader = ExtResource("2_7la01")
+shader_parameter/highligth = false
+shader_parameter/destroy = false
+shader_parameter/success = false
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2tq1t"]
+size = Vector2(32, 32)
+
+[node name="ChickenCoop" type="Node2D"]
+script = ExtResource("1_ck0xc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_bkx37")
+position = Vector2(8, 0)
+texture = ExtResource("2_8gblt")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_2tq1t")

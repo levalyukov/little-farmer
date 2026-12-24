@@ -27,6 +27,10 @@ const GRID: PackedScene = preload("res://assets/nodes/buildings/grid.tscn")
 
 var buildings: Dictionary
 
+#* Костыльный вариант для
+#* решения бага с input_event.
+var trigger:bool = false
+
 
 func _ready():
 	set_process_input(false)
@@ -96,6 +100,7 @@ func grid_add(mode: BuildManager.GridModes, size: Vector2i = Vector2i(1, 1)) -> 
 		node.mode = mode
 		self.add_child(node)
 		grid = node
+		trigger = true
 		set_process_input(true)
 
 	return grid
@@ -109,11 +114,15 @@ func grid_remove() -> void:
 	if !grid:
 		return
 
+	UIManager.tooltip.unregister_hover(grid)
 	self.remove_child(grid)
 	grid.queue_free()
 	buildings.erase(GRID.get_state().get_node_name(0))
 	UIManager.add_ui(UIManager.MENUS.HUD)
 	set_process_input(false)
+	if trigger:
+		await get_tree().create_timer(1.0).timeout
+		trigger = false
 
 
 func add_build(
@@ -127,11 +136,11 @@ func add_build(
 ) -> Node2D:
 	if !is_instance_valid(tilemap):
 		printerr("TileMap is NULL.")
-		return
+		return null
 
 	if !node:
 		printerr("Node is NULL.")
-		return
+		return null
 
 	node.set_position(tilemap.map_to_local(position))
 	var sprite: Node = node.get_node("Sprite2D")
@@ -153,9 +162,11 @@ func add_build(
 				):
 					if sprite && sprite is Sprite2D && dust:
 						prefabs.add_prefab(
-							PrefabContainer.PrefabType.DUST,
-							node.global_position + sprite.position,
-							Vector2i(sprite.texture.get_width(), sprite.texture.get_height())
+							prefabs.create_prefab(
+								PrefabContainer.PrefabType.DUST,
+								node.global_position + sprite.position,
+								Vector2i(sprite.texture.get_width(), sprite.texture.get_height())
+							)
 						)
 
 					if !resources.is_empty():
@@ -181,11 +192,12 @@ func remove_build(node: Node2D) -> void:
 
 	if !node_cells.is_empty():
 		for i in node_cells:
+			tilemap.astar.set_point_solid(i, false)
 			tilemap.erase_cell(tilemap.Layers.BUILDING, i)
 
 	if node_shadow:
 		node_shadow.queue_free()
-	
+
 	buildings.erase(node.name)
 	SoundManager.play_sound("building/destroy")
 	node.queue_free()
