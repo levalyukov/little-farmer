@@ -1,5 +1,7 @@
 extends Node
 
+signal inventory_update(id: int, amount: int)
+
 
 func add_item(id: int, amount: int = 1) -> void:
 	if !Items.items.has(id):
@@ -14,6 +16,8 @@ func add_item(id: int, amount: int = 1) -> void:
 		PlayerControl.inventory[id]["amount"] += amount
 	else:
 		PlayerControl.inventory.merge({id: {"amount": amount}})
+
+	inventory_update.emit(id, amount)
 
 
 func get_item_amount(id: int) -> int:
