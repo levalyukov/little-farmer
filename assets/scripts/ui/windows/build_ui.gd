@@ -200,10 +200,8 @@ func _info_set(data: Dictionary, blueprint_type: int) -> void:
 			(
 				_button_build.bind(
 					data["node"],
-					data["shadow"],
-					data["resources"],
-					data["size"],
-					data["only"] if data.has("only") else false,
+					data["shadow"], data["resources"],
+					data["size"], data["only"] if data.has("only") else false,
 					data["dust"]
 				)
 				if blueprint_type == Blueprints.BlueprintsType.BUILDINGS
@@ -220,21 +218,20 @@ func _button_build(
 	only: bool = false,
 	dust: bool = false
 ) -> void:
-	
-	var data: Dictionary = \
-	{
+	var data: Dictionary = {
 		"node": node, 
 		"shadow": shadow, 
 		"resources": resources, 
 		"dust": dust, #* Будут ли появляться частицы пыли или нет
-		"only": only  #* Можно ли поставить больше одного объекта или нет
-	}  
-	  
+		"only": only #* Можно ли поставить больше одного объекта или нет
+	}   
+
 	var grid: Node2D = build_manager.grid_add(build_manager.GridModes.BUILD, grid_size)
-	if grid:
+	if grid != null:
 		grid.node = data
 		grid.update_grid()
 		grid.terrain.clear()
+		build_manager.node_preview(node)
 
 	_close(true)
 

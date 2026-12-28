@@ -31,6 +31,9 @@ var buildings: Dictionary
 #* решения бага с input_event.
 var trigger:bool = false
 
+var switch_mode:bool = false
+var node_prev:Node2D = null
+
 
 func _ready():
 	set_process_input(false)
@@ -78,12 +81,25 @@ func _ready():
 
 
 func _input(event: InputEvent) -> void:
-	if (
-		((event is InputEventMouseButton) && (event.pressed) && ((event.button_index) == MOUSE_BUTTON_RIGHT))
-		|| ((event.is_action_pressed("esc")) && (buildings.has(GRID.get_state().get_node_name(0))))
-	):
-		if buildings.has(GRID.get_state().get_node_name(0)):
-			grid_remove()
+	if ((
+		event is InputEventMouseButton
+		&& event.pressed
+		&& event.button_index == MOUSE_BUTTON_RIGHT
+	) || (
+		event.is_action_pressed("esc")
+	) && buildings.has("Grid")):
+		grid_remove()
+
+	if node_prev != null:
+		node_prev.position = tilemap.map_to_local(tilemap.local_to_map(
+			tilemap.get_global_mouse_position()
+		))
+
+	if event.is_action_pressed("r") \
+	&& buildings.has("Grid") \
+	&& buildings["Grid"].mode == GridModes.BUILD:
+		switch_mode = !switch_mode
+		node_prev.get_children()[0].flip_h = switch_mode
 
 
 func grid_add(mode: BuildManager.GridModes, size: Vector2i = Vector2i(1, 1)) -> Node2D:
@@ -108,7 +124,8 @@ func grid_add(mode: BuildManager.GridModes, size: Vector2i = Vector2i(1, 1)) -> 
 
 func grid_remove() -> void:
 	var grid: Node2D = (
-		buildings[GRID.get_state().get_node_name(0)] if buildings.has(GRID.get_state().get_node_name(0)) else null
+		buildings[GRID.get_state().get_node_name(0)] 
+		if buildings.has(GRID.get_state().get_node_name(0)) else null
 	)
 
 	if !grid:
@@ -120,7 +137,12 @@ func grid_remove() -> void:
 	buildings.erase(GRID.get_state().get_node_name(0))
 	UIManager.add_ui(UIManager.MENUS.HUD)
 	set_process_input(false)
-	if trigger:
+	if node_prev != null:
+		self.remove_child(node_prev)
+		switch_mode = false
+		node_prev = null
+
+	if trigger != false:
 		await get_tree().create_timer(1.0).timeout
 		trigger = false
 
@@ -144,12 +166,17 @@ func add_build(
 
 	node.set_position(tilemap.map_to_local(position))
 	var sprite: Node = node.get_node("Sprite2D")
-	var shadow_node: Node2D
+	var shadow_node: Node2D = null
 	if sprite && sprite is Sprite2D:
-		shadow_node = self.shadow.add_shadow(shadow_texture, node.position + sprite.position)
+		sprite.flip_h = switch_mode
+		shadow_node = shadow.add_shadow(
+			shadow_texture, node.position + sprite.position,
+			Vector2i(0,0), switch_mode
+		)
+
+		node.set_meta("shadow", shadow_node)
 
 	node.set_meta("cells", cells)
-	node.set_meta("shadow", shadow_node)
 	var collision: Node = node.get_node("Area2D")
 	if collision && collision is Area2D:
 		collision.input_pickable = true
@@ -177,11 +204,15 @@ func add_build(
 		)
 
 	if only && !buildings.has(node.name):
-		buildings[node.name] = node
+		buildings[node.name] = {}
+		buildings[node.name]["node"] = node
+		buildings[node.name]["flip"] = switch_mode
 		self.add_child(node)
 	else:
 		self.add_child(node, true)
-		buildings[node.name] = node
+		buildings[node.name] = {}
+		buildings[node.name]["node"] = node
+		buildings[node.name]["flip"] = switch_mode
 
 	return node
 
@@ -201,3 +232,24 @@ func remove_build(node: Node2D) -> void:
 	buildings.erase(node.name)
 	SoundManager.play_sound("building/destroy")
 	node.queue_free()
+
+
+func node_preview(node:PackedScene) -> void:
+	var parent:Node2D = Node2D.new()
+	var sprite:Sprite2D = Sprite2D.new()
+	
+	sprite.modulate = Color("#ffffffad")
+	for i in node.get_state().get_node_count():
+		if node.get_state().get_node_type(i) == "Sprite2D":
+			for j in node.get_state().get_node_property_count(i):
+				match node.get_state().get_node_property_name(i,j):
+					"position":
+						sprite.position = node.get_state()\
+						.get_node_property_value(i,j)
+					"texture":
+						sprite.texture = node.get_state()\
+						.get_node_property_value(i,j)
+
+	node_prev = parent
+	parent.add_child(sprite)
+	self.add_child(parent)
