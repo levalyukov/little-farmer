@@ -1,0 +1,189 @@
+[gd_scene load_steps=13 format=3 uid="uid://dwgeylg6fapsi"]
+
+[ext_resource type="Texture2D" uid="uid://71qcdkcad4mk" path="res://assets/resources/buildings/chicken_coop/summer.png" id="1_5gpwg"]
+[ext_resource type="Script" path="res://assets/scripts/ui/windows/buildings/animal_coop.gd" id="1_jrxpf"]
+[ext_resource type="Texture2D" uid="uid://d3kheq7sse500" path="res://assets/resources/ui/_old/button_close_default.png" id="4_1h5yw"]
+[ext_resource type="Texture2D" uid="uid://dd4fevycu7w0w" path="res://assets/resources/ui/_old/button_close_hover.png" id="5_nyyqn"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2x8i6"]
+texture = ExtResource("4_1h5yw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_scaec"]
+texture = ExtResource("5_nyyqn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u1lpw"]
+texture = ExtResource("5_nyyqn")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n66rv"]
+
+[sub_resource type="Animation" id="Animation_i8pu5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ftduf"]
+resource_name = "hide"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_v2o7i"]
+resource_name = "show"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x1nho"]
+_data = {
+"RESET": SubResource("Animation_i8pu5"),
+"hide": SubResource("Animation_ftduf"),
+"show": SubResource("Animation_v2o7i")
+}
+
+[node name="AnimalCoop" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jrxpf")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -201.0
+offset_right = 320.0
+offset_bottom = 185.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Margin"]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HBox" type="HBoxContainer" parent="Margin/Margin"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Margin/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Icon" type="MarginContainer" parent="Margin/Margin/HBox/VBox"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Margin/Margin/HBox/VBox/Icon"]
+custom_minimum_size = Vector2(192, 192)
+layout_mode = 2
+texture = ExtResource("1_5gpwg")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Header" type="MarginContainer" parent="Margin/Margin/HBox/VBox"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Label" type="Label" parent="Margin/Margin/HBox/VBox/Header"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "animal_coop.name"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Summary" type="MarginContainer" parent="Margin/Margin/HBox/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Margin/HBox/VBox/Summary"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Margin/Margin/HBox/VBox/Summary/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+bbcode_enabled = true
+text = "summary"
+fit_content = true
+
+[node name="Margin" type="MarginContainer" parent="Margin/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Margin/HBox/Margin"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Margin" type="MarginContainer" parent="Margin/Margin/HBox/Margin/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="Margin/Margin/HBox/Margin/Scroll/Margin"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Close" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 304.0
+offset_top = -216.0
+offset_right = 336.0
+offset_bottom = -184.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_2x8i6")
+theme_override_styles/hover = SubResource("StyleBoxTexture_scaec")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_u1lpw")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_n66rv")
+
+[node name="Animation" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_x1nho")
+}

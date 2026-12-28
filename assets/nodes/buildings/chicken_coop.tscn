@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://assets/scripts/buildings/chicken_coop.gd" id="1_ck0xc"]
 [ext_resource type="Shader" path="res://assets/shaders/highlight.gdshader" id="2_7la01"]
-[ext_resource type="Texture2D" uid="uid://m5ahgeecnved" path="res://assets/resources/buildings/chicken_coop/summer.png" id="2_8gblt"]
+[ext_resource type="Texture2D" uid="uid://71qcdkcad4mk" path="res://assets/resources/buildings/chicken_coop/summer.png" id="2_8gblt"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bkx37"]
 resource_local_to_scene = true

@@ -27,8 +27,10 @@ var movement_target:Vector2i
 var frame_step:float = 0.0
 
 func _ready() -> void:
-	if !animals || !is_instance_valid(animals.tilemap):
-		printerr("AnimalsManager/TileMap is NULL.")
+	if !animals\
+	|| !is_instance_valid(animals.build)\
+	|| !is_instance_valid(animals.tilemap):
+		printerr("AnimalsManager/BuildManager/TileMap is NULL.")
 		set_physics_process(false)
 		return
 
@@ -40,15 +42,36 @@ func _ready() -> void:
 
 	sprite.region_enabled = true
 	sprite.region_rect.size = Vector2i(16,16)
-
 	self.input_pickable = true
+	self.input_event.connect(
+		func(_v: Node, event: InputEvent, _i: int) -> void:
+			if !animals.build.trigger 					\
+			&& event is InputEventMouseButton 			\
+			&& event.button_index == MOUSE_BUTTON_LEFT 	\
+			&& event.pressed:
+				var panel:Control = UIManager.add_ui(UIManager.MENUS.ANIMAL_PANEL)
+				if panel != null && sprite.material:
+					panel.update(self)
+					UIManager.remove_ui(UIManager.get_ui("HUD"))
+					UIManager.tooltip.unregister_hover(self)
+					UIManager.cursor.reset_cursor(self)
+					sprite.material.set_shader_parameter("highligth", false)
+	)
+
 	self.mouse_entered.connect(
 		func() -> void:
 			if UIManager.get_ui("HUD") \
+			&& !animals.build.trigger \
 			&& UIManager.tooltip \
 			&& UIManager.cursor\
 			&& sprite.material:
-				UIManager.tooltip.register_hover(self, "???")
+				UIManager.tooltip.register_hover(self, 
+					animals.animals[self.name]["name"]\
+					if animals.animals.has(self.name) \
+					&& animals.animals[self.name].has("name")
+					else ""
+				)
+				
 				UIManager.cursor.change_cursor(self, Cursor.MouseStates.ACTIVE, Cursor.MouseHints.LMB)
 				sprite.material.set_shader_parameter("highligth", true)
 	)
@@ -56,6 +79,7 @@ func _ready() -> void:
 	self.mouse_exited.connect(
 		func() -> void:
 			if UIManager.get_ui("HUD") \
+			&& !animals.build.trigger \
 			&& UIManager.tooltip \
 			&& UIManager.cursor\
 			&& sprite.material:
@@ -108,6 +132,7 @@ func _physics_process(delta:float) -> void:
 
 			else:
 				var target_position:Vector2 = animals.tilemap.map_to_local(movement_path.front())
+				
 				if sprite.texture != null\
 				&& sprite.texture not in [idle, sitting]:
 					frame_step += delta
@@ -116,6 +141,7 @@ func _physics_process(delta:float) -> void:
 						if sprite.region_rect.position.x + 16 > sprite.texture.get_size().x-16:
 							sprite.region_rect.position.x = 0
 						else: sprite.region_rect.position.x += 16
+						
 				match global_position.direction_to(target_position):
 					Vector2.LEFT: 
 						sprite.texture = movement_horizontal

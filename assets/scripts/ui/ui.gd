@@ -5,7 +5,8 @@ extends CanvasLayer
 @onready var blackout: BlackoutEffect = $Blackout
 @onready var tooltip: Tooltip = $Tooltip
 
-const MENUS: Dictionary = {
+const MENUS: Dictionary = \
+{
 	PAUSE = preload("res://assets/nodes/ui/menu/pause.tscn"),
 	OPTIONS = preload("res://assets/nodes/ui/menu/settings.tscn"),
 	CREDITS = preload("res://assets/nodes/ui/menu/credits.tscn"),
@@ -13,7 +14,9 @@ const MENUS: Dictionary = {
 	BUILD = preload("res://assets/nodes/ui/windows/build_menu.tscn"),
 	INVENTORY = preload("res://assets/nodes/ui/windows/inventory.tscn"),
 	MAILBOX = preload("res://assets/nodes/ui/windows/mail.tscn"),
-	TOOLTIP = preload("res://assets/nodes/ui/hud/tooltip.tscn")
+	TOOLTIP = preload("res://assets/nodes/ui/hud/tooltip.tscn"),
+	ANIMAL_COOP = preload("res://assets/nodes/ui/windows/buildings/animal_coop.tscn"),
+	ANIMAL_PANEL = preload("res://assets/nodes/ui/windows/buildings/animal_panel.tscn")
 }
 
 var ui: Dictionary
@@ -24,7 +27,7 @@ func add_ui(object: PackedScene, only: bool = true) -> Control:
 	var node: Control = object.instantiate()
 
 	if only:
-		if !ui.has(node.name):
+		if !ui.has(node.name) && node != null:
 			ui[node.name] = node
 			self.add_child(node)
 		else:
@@ -36,18 +39,12 @@ func add_ui(object: PackedScene, only: bool = true) -> Control:
 	return node
 
 
-func remove_ui(node: Control) -> bool:
-	var flag: bool = true
-
-	if !node:
-		flag = false
-
-	if flag && ui.has(node.name):
+func remove_ui(node: Control) -> void:
+	if node != null \
+	&& ui.has(node.name):
 		ui.erase(node.name)
 		self.remove_child(node)
 		node.queue_free()
-
-	return flag
 
 
 func create_ui(object: PackedScene) -> Control:
