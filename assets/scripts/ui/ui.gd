@@ -58,16 +58,18 @@ func get_ui(node_name: String) -> Control:
 	else null
 
 
-func button_register(node: Button) -> void:
+func button_register(node: Button, text:String = "") -> void:
 	if node == null:
+		printerr("Error during button registration: Node is NULL.")
 		return
 
 	node.pressed.connect(_button_pressed.bind(node))
-	node.mouse_entered.connect(_button_hovered.bind(node))
+	node.mouse_entered.connect(_button_hovered.bind(node, text))
 	node.mouse_exited.connect(_button_exited.bind(node))
 
 func slider_register(node: Slider) -> void:
 	if node == null:
+		printerr("Error during slider registration: Node is NULL.")
 		return
 
 	node.mouse_entered.connect(_slider_hovered.bind(node))
@@ -78,15 +80,18 @@ func _button_pressed(node: Node) -> void:
 	if !node.disabled:
 		SoundManager.play_sound("ui/click", false)
 
-func _button_hovered(node: Node) -> void:
+func _button_hovered(node: Node, text:String = "") -> void:
 	if !node.disabled:
 		if !mouse_entered: mouse_entered = true
 		SoundManager.play_sound("ui/hover", false)
 		cursor.change_cursor(node, Cursor.MouseStates.ACTIVE)
+		if text.replace(" ", "").length() > 0:
+			UIManager.tooltip.register_hover(node, text)
 
 func _button_exited(node: Node) -> void:
 	if mouse_entered: mouse_entered = false
 	UIManager.cursor.change_cursor(node, Cursor.MouseStates.DEFAULT)
+	UIManager.tooltip.unregister_hover(node)
 
 func _slider_hovered(node: Node) -> void:
 	SoundManager.play_sound("ui/hover", false)
