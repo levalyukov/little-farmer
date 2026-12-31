@@ -24,10 +24,12 @@ var terrain: Array[int] = []
 
 
 func _ready() -> void:
-	if !is_instance_valid(build)  \
-	|| !is_instance_valid(nature) \
-	|| !is_instance_valid(tilemap)\
-	|| !is_instance_valid(prefabs):
+	if (
+		!is_instance_valid(build)
+		|| !is_instance_valid(nature)
+		|| !is_instance_valid(tilemap)
+		|| !is_instance_valid(prefabs)
+	):
 		return
 
 	update_grid()
@@ -38,9 +40,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouse:
 		_movement()
 		_collision_check()
-		if event is InputEventMouseButton \
-		&& event.button_index == MOUSE_BUTTON_LEFT\
-		&& event.pressed:
+		if event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_LEFT && event.pressed:
 			_action()
 
 
@@ -68,11 +68,12 @@ func update_grid() -> void:
 func _grid_tooptip() -> void:
 	match mode:
 		BuildManager.GridModes.WATERING:
-			UIManager.tooltip.register_hover(self, "%s: %d/100" 
-				% ["Лейка", PlayerControl.watering_can])
+			UIManager.tooltip.register_hover(
+				self, "%s: %d/%d" % ["Лейка", PlayerControl.watering_can, PlayerControl.WATERING_CAN_MAX]
+			)
 
-		_: UIManager.tooltip.unregister_hover(self)
-
+		_:
+			UIManager.tooltip.unregister_hover(self)
 
 
 func _action() -> void:
@@ -130,7 +131,7 @@ func _action() -> void:
 					&& grid.texture != GRID_ERROR
 				):
 					grid_positions.append(tilemap.local_to_map(grid.global_position))
-			
+
 			if !grid_positions.is_empty():
 				tilemap.set_cells_terrain_connect(tilemap.Layers.WATERING, grid_positions, 0, tilemap.Terrains.WATERING)
 
@@ -147,7 +148,7 @@ func _action() -> void:
 							printerr("Particles of watering prefab is NULL.")
 						prefabs.add_prefab(watering)
 
-				PlayerControl.watering_can = clamp(PlayerControl.watering_can - 1, 0, 100)
+				PlayerControl.watering_can = clamp(PlayerControl.watering_can - 1, 0, PlayerControl.WATERING_CAN_MAX)
 				UIManager.tooltip.register_hover(self, "%s: %d/100" % ["Лейка", PlayerControl.watering_can])
 				SoundManager.play_sound("farming/watering")
 
@@ -188,13 +189,14 @@ func _action() -> void:
 
 				grid_positions.append(tilemap.local_to_map(grid.global_position))
 
+			var access_flag: bool = true  #* Флаг, который разрешает создать объект
+			var grid_remove_flag: bool = false
 			if !grid_positions.is_empty():
 				if (
 					self.node.has("resources")
 					&& self.node["resources"] is Dictionary
 					&& !self.node["resources"].is_empty()
 				):
-					var access_flag: bool = true  #* Флаг, который разрешает создать объект
 					var required_resources: Dictionary = {}
 
 					for id in self.node["resources"]:
@@ -222,7 +224,8 @@ func _action() -> void:
 							var inventory_amount: int = Inventory.get_item_amount(int(j))
 							var resources_amount: int = self.node["resources"][int(j)]["amount"]
 							if inventory_amount < resources_amount:
-								build.grid_remove()
+								grid_remove_flag = true
+								break
 
 					else:
 						build.grid_remove()
@@ -231,14 +234,16 @@ func _action() -> void:
 				var build_node: Node2D = build.add_build(
 					self.node["node"].instantiate() if self.node.has("node") else null,
 					self.node["shadow"] if self.node.has("shadow") else null,
-					tilemap.local_to_map(self.global_position), grid_positions,
+					tilemap.local_to_map(self.global_position),
+					grid_positions,
 					self.node["resources"] if self.node.has("resources") else {},
 					self.node["only"] if self.node.has("only") else false,
 					self.node["dust"] if self.node.has("dust") else false
 				)
 
-				if build_node:
+				if build_node != null:
 					for vector in grid_positions:
+						tilemap.astar.set_point_solid(vector)
 						tilemap.set_cell(
 							tilemap.Layers.BUILDING, vector, tilemap.SourcesAtlas.DEV, tilemap.NODE_COLLISION
 						)
@@ -254,7 +259,9 @@ func _action() -> void:
 								)
 							)
 
-					if self.node.has("only") && self.node["only"] is bool && self.node["only"] == true:
+					if (self.node.has("only")
+					&& self.node["only"] is bool
+					&& self.node["only"] == true) || grid_remove_flag:
 						build.grid_remove()
 
 					SoundManager.play_sound("building/build")
@@ -367,14 +374,23 @@ func _collision_check() -> void:
 			# 		self.layer_id = 1
 
 			BuildManager.GridModes.WATERING:
-				if PlayerControl.watering_can > 0 \
-				&& (tilemap.get_cell_source_id(
-					tilemap.Layers.FARMLAND, 
-					tilemap.local_to_map(grid.global_position
-				))!= -1 && tilemap.get_cell_source_id(
-					tilemap.Layers.WATERING, 
-					tilemap.local_to_map(grid.global_position
-				))== -1):
+				if (
+					PlayerControl.watering_can > 0
+					&& (
+						(
+							tilemap.get_cell_source_id(
+								tilemap.Layers.FARMLAND, tilemap.local_to_map(grid.global_position)
+							)
+							!= -1
+						)
+						&& (
+							tilemap.get_cell_source_id(
+								tilemap.Layers.WATERING, tilemap.local_to_map(grid.global_position)
+							)
+							== -1
+						)
+					)
+				):
 					grid.texture = GRID_NORMAL
 
 			BuildManager.GridModes.HARVESTING:
