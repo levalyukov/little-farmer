@@ -90,7 +90,8 @@ func _input(event: InputEvent) -> void:
 	) && buildings.has("Grid")):
 		grid_remove()
 
-	if node_prev != null:
+	if node_prev != null \
+	&& event is InputEventMouse:
 		node_prev.position = tilemap.map_to_local(tilemap.local_to_map(
 			tilemap.get_global_mouse_position()
 		))
